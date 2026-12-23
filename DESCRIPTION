@@ -1,0 +1,19 @@
+Package: bpsclean
+Title: Cleaning and Standardizing Indonesian Official Statistics Tables
+Version: 0.1.0
+Authors@R:
+    person("Ahyar Mohnezir", "Kiat",
+           email = "ahyar.izhhar@gmail.com",
+           role = c("aut", "cre"))
+Description: Provides tools for cleaning and standardizing
+    statistical tables published by Statistics Indonesia (BPS).
+    Supports Indonesian numeric formats, hierarchical headers,
+    regional names, statistical symbols, and data validation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports:
+    readxl
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
