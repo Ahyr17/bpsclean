@@ -1,25 +1,86 @@
-
 # bpsclean
 
-<!-- badges: start -->
-<!-- badges: end -->
+Paket R untuk membaca tabel Excel statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
 
-The goal of bpsclean is to ...
+## Coba dalam satu menit
 
-## Installation
+Di folder proyek, jalankan `devtools::load_all()`. Jika paket sudah terpasang, gunakan `library(bpsclean)`. Contoh berikut memakai data simulasi yang disertakan.
 
-You can install the development version of bpsclean like so:
-
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+```r
+f <- system.file("extdata", "example.xlsx", package = "bpsclean")
+raw <- read_bps(f)
+d <- bps_clean(raw)
+d
+bps_validate(d, key = "Kabupaten/Kota")
+bps_log(d)$changes
+bps_log(d)$notes
 ```
 
-## Example
+Kolom pertama berisi Kabupaten Karimun dan Kota Batam. Nilai tahun 2024 menjadi 1234.5 dan 1234.567. Tanda minus tunggal di tahun 2025 menjadi NA dan tetap tercatat di log.
 
-This is a basic example which shows you how to solve a common problem:
+## Memilih format angka
 
-``` r
-library(bpsclean)
-## basic example code
+| Masukan teks | Pilihan | Hasil |
+|---|---|---|
+| `1.234,56` | `decimal = ","` | 1234.56 |
+| `0.329` | `decimal = "auto"` | 0.329 |
+| `74.982 (**)` | `decimal = "auto"` | Kolom tetap berupa teks, ditandai untuk diperiksa |
+| `74.982 (**)` | `decimal = ","` | 74982 |
+| `74.982 (**)` | `decimal = "."` | 74.982 |
+
+Periksa satuan dan catatan tabel sebelum memilih pemisah desimal. `bps_clean()` memakai mode otomatis. Fungsi langsung `bps_number()` memakai koma secara bawaan untuk kompatibilitas. Pada mode otomatis, fungsi langsung memberi peringatan dan NA untuk angka ambigu. Gunakan `strict = TRUE` untuk menghentikan proses jika formatnya meragukan.
+
+```r
+bps_number(c("1.234,56", "2.500"))
+bps_missing(c("0", "-", "..."), markers = "...")
+bps_year(c("2024**", "2020-2025"))
+bps_region(c("Kab. Karimun", "KOTA BATAM"))
 ```
 
+## Tabel sendiri
+
+```r
+raw <- read_bps("tabel.xlsx", sheet = 1)
+names(raw)
+bps_log(raw)$header
+bps_log(raw)$bounds
+hasil <- bps_clean(raw)
+bps_validate(hasil)
+saveRDS(hasil, "hasil.rds")
+```
+
+Jika deteksi keliru, tentukan posisi secara manual. Nomor dihitung dari awal persegi panjang yang dibaca. Gunakan range eksplisit bila ada beberapa tabel. Baris kosong di luar tabel dapat dilewati oleh readxl.
+
+```r
+raw <- read_bps("tabel.xlsx", range = "A1:C42",
+                header = 2:3, start = 4, end = 41)
+hasil <- bps_clean(raw, decimal = ",", numeric_cols = names(raw)[2:3])
+```
+
+- `bps_detect()`, `bps_header()`, dan `bps_footnote()` juga dapat digunakan pada matriks mentah. Header bertingkat diisi ke kanan mulai dari kolom ukuran kedua. Label header asli tersimpan dalam log.
+- `bps_combine("folder_data")` membaca lembar pertama dari setiap XLS atau XLSX. Nama, urutan, dan tipe kolom harus cocok. Kolom `.source` menunjukkan nama file. Gunakan `bps_log(hasil)$files` untuk log per file.
+- Validasi menandai duplikat, kunci kosong, kolom kosong, nilai tak hingga dan kegagalan parsing. Pemeriksaan ini tidak membuktikan kebenaran statistik atau kesesuaian satuan.
+- Tanda khusus memiliki arti yang bergantung pada publikasi. Simbol tidak diasumsikan nol. Kolom yang hanya terdiri dari simbol dipertahankan sampai dipilih secara eksplisit. Nama wilayah hanya dirapikan pada awalan dan spasi.
+- Tinjau log segera setelah pembersihan. Jika ingin mengganti pengaturan, ulangi dari `raw`. CSV tidak menyimpan atribut log. Lindungi file RDS karena memuat data asal.
+- Angka Excel yang sudah numerik dipertahankan. Format tampilan Excel seperti nol awal pada kode numerik tidak dapat dipulihkan otomatis. Tentukan kolom ukuran secara eksplisit jika terdapat identitas numerik.
+
+## Pengembangan
+
+```r
+devtools::document()
+devtools::test()
+devtools::check()
+```
+
+Laporkan kasus dengan contoh kecil yang sudah dianonimkan dan hasil yang diharapkan di [Issues](https://github.com/Ahyr17/bpsclean/issues).
+
+## Referensi untuk pengujian lanjutan
+
+Tautan berikut mengarah ke tabel publik. Berkas asli tidak dibundel. Saat menguji unduhan baru, periksa baris pertama dan terakhir, satuan, simbol, dan total terhadap sumber.
+
+- [Pengeluaran per kapita](https://www.bps.go.id/id/statistics-table/3/VTJaSFFtWklXVnBYZVdSREwyczJlbm93UWpVM1FUMDkjMyMwMDAw/rata-rata-pengeluaran-per-kapita-sebulan-menurut-kelompok-komoditas-dan-klasifikasi-desa-rupiah-.html)
+- [Angka partisipasi sekolah](https://www.bps.go.id/id/statistics-table/2/MjIxMSMy/angka-partisipasi-sekolah)
+- [Wisatawan mancanegara Kepri](https://kepri.bps.go.id/id/statistics-table/2/NTEwIzI%3D/number-of-tourists-by-nationality.html)
+- [Kemiskinan](https://www.bps.go.id/id/statistics-table/2/MTg1IzI%3D/jumlah-penduduk-miskin-ribu-jiwa-menurut-provinsi-dan-daerah.html)
+- [Pertumbuhan penduduk](https://www.bps.go.id/id/statistics-table/2/MTk3NiMy/laju-pertumbuhan-penduduk-menurut-provinsi.html)
+- [PDRB per kapita](https://www.bps.go.id/id/statistics-table/3/YWtoQlRVZzNiMU5qU1VOSlRFeFZiRTR4VDJOTVVUMDkjMw%3D%3D/per-capita-gross-regional-domestic-product-at-current-market-prices-by-province--thousand-rupiahs---2024.html)

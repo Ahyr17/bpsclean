@@ -2,22 +2,33 @@
 % Please edit documentation in R/bps_number.R
 \name{bps_number}
 \alias{bps_number}
-\title{Convert Indonesian Formatted Numbers}
+\title{Parse numbers with explicit or inferred decimal separators}
 \usage{
-bps_number(x)
+bps_number(
+  x,
+  decimal = c(",", ".", "auto"),
+  markers = symbols_bps,
+  strict = FALSE
+)
 }
 \arguments{
-\item{x}{A character or numeric vector.}
+\item{x}{Numeric or character vector.}
+
+\item{decimal}{Decimal separator. Comma means Indonesian notation.
+Auto mode rejects ambiguous strings such as 1.234.}
+
+\item{markers}{Text treated as missing.}
+
+\item{strict}{Stop instead of warning on unrecognized numbers.}
 }
 \value{
-A numeric vector.
+A numeric vector. Rejected values become NA with a warning
+  unless strict is TRUE. Numeric input is left unchanged.
 }
 \description{
-Converts character vectors using Indonesian
-thousands and decimal separators into numeric values.
+Parse numbers with explicit or inferred decimal separators
 }
 \examples{
-bps_number("1.234,56")
-bps_number(c("2.500", "3.750,50", "100"))
-
+bps_number(c("1.234,56", "2.500", "-"))
+bps_number("0.329", decimal = ".")
 }
