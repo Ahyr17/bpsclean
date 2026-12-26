@@ -1,6 +1,28 @@
 # bpsclean
 
-Paket R untuk membaca tabel Excel statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
+Paket R untuk membaca tabel Excel dan PDF statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
+
+## Membaca satu tabel PDF
+
+Pasang `install.packages("pdftools")` sekali untuk fitur PDF. Contoh berikut memakai data simulasi bawaan paket.
+
+```r
+library(bpsclean)
+f <- system.file("extdata", "example.pdf", package = "bpsclean")
+baris <- bps_pdf_lines(f, page = 2)
+cat(sprintf("%3s | %s\n", names(baris), baris), sep = "")
+
+x <- read_bps_pdf(f, page = 2, start = 2, end = 3, header = 1)
+bps_log(x)$breaks
+hasil <- bps_clean(x, decimal = ",")
+bps_log(hasil)$changes
+```
+
+Pilih nomor baris dari pratinjau tiap halaman. Hitung baris kosong juga. Batasi `start` dan `end` pada isi tabel agar judul, sumber, dan nomor halaman tidak ikut terbaca. Gunakan `header = c(1, 2)` untuk dua tingkat judul atau `header = integer(0)` jika tidak ada judul kolom.
+
+Pemisah otomatis memakai celah minimal dua spasi yang sejajar di semua baris terpilih. Periksa nama kolom dan posisi angka terhadap PDF asli sebelum membersihkan. Jika perlu, tentukan `breaks = c(16, 26)` untuk memotong setelah karakter ke-16 dan ke-26, termasuk spasi awal tetapi tanpa nomor pratinjau. Sel kosong menjadi `NA`. Simbol seperti `...` tetap berupa teks sampai dibersihkan. Gunakan `bps_log(x)$page`, `$rows`, dan `$source_lines` untuk menelusuri sumber.
+
+Baca satu tabel per halaman. Tabel harus berbasis teks dengan satu baris per observasi. Label terbungkus, sel gabungan, watermark, dan angka yang tidak sejajar dapat menggeser kolom. PDF hasil pindai perlu OCR lebih dahulu.
 
 ## Mengambil tabel dinamis dari Web API BPS
 

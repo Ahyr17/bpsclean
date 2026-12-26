@@ -1,3 +1,10 @@
+# bpsclean 0.6.0
+
+* Preview numbered text lines with `bps_pdf_lines()` and import an aligned
+  table with `read_bps_pdf()` using the optional pdftools package.
+* Preserve source lines, page and column breaks for cleaning audits.
+* Include a two-page simulated PDF example.
+
 # bpsclean 0.5.0
 
 * Browse domains, variables and periods with `bps_domains()`, `bps_variables()`
