@@ -18,6 +18,36 @@ bps_log(d)$notes
 
 Kolom pertama berisi Kabupaten Karimun dan Kota Batam. Nilai tahun 2024 menjadi 1234.5 dan 1234.567. Tanda minus tunggal di tahun 2025 menjadi NA dan tetap tercatat di log.
 
+## Format panjang dan pemeriksaan total
+
+```r
+# Gunakan tabel contoh d dari bagian sebelumnya.
+panjang <- bps_long(d)
+panjang[, c("Kabupaten/Kota", "indicator", "year", "value")]
+
+# Contoh simulasi konsumsi dalam rupiah
+belanja <- data.frame(
+  Wilayah = c("A", "B", "C", "D"),
+  Total = c(100, 101, 97, 100),
+  Nasi = c(60, 60, 60, NA),
+  Teh = c(40, 40, 40, 40)
+)
+cek <- bps_check_total(belanja, "Total", c("Nasi", "Teh"),
+                       tolerance = 1, id = "Wilayah")
+cek[, c("Wilayah", "difference", "status")]
+```
+
+| Wilayah | Total dikurangi jumlah rincian | Status |
+|---|---:|---|
+| A | 0 | ok |
+| B | 1 | within_tolerance |
+| C | -3 | mismatch |
+| D | NA | incomplete |
+
+Gunakan rincian yang saling lepas, mencakup seluruh komponen, dan memiliki satuan sama. Toleransi bawaan nol. Selisih yang masih dalam toleransi belum membuktikan penyebabnya pembulatan. Jika nilai hilang, fungsi tidak mengisi nol. Nilai tak hingga atau NaN memicu status `nonfinite`.
+
+Fungsi `bps_long()` memilih kolom dengan satu tahun pada label. Gunakan `cols = c("Nasi", "Teh")` untuk memilih sendiri kolom tanpa tahun. Kolom lainnya dipertahankan sebagai identitas. Periksa log sebelum mengubah bentuk tabel. Kolom `.row` dan `.column` merujuk ke posisi baris dan nama kolom pada tabel masukan.
+
 ## Ringkasan dan banyak sheet
 
 ```r

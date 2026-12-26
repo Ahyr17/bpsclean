@@ -1,3 +1,9 @@
+# bpsclean 0.1.2
+
+* Reshape measures with `bps_long()` and retain input row and column references.
+* Check published totals with `bps_check_total()`, including missing values
+  and configurable absolute tolerance.
+
 # bpsclean 0.1.1
 
 * Summarize missing values, markers and flagged cells per column with `bps_summary()`.
