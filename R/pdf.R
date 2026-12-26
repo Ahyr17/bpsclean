@@ -2,6 +2,9 @@
 #'
 #' @param path Local PDF file. Requires the optional pdftools package.
 #' @param page One positive page number, starting at 1.
+#' @details Checks the first 1024 bytes for a PDF signature before parsing.
+#'   Empty files, non-PDF downloads and unreadable documents produce
+#'   separate errors. The signature alone does not establish validity.
 #' @return A character vector named by line number. Spaces are retained.
 #' @examples
 #' \dontrun{
@@ -14,10 +17,30 @@ bps_pdf_lines <- function(path, page = 1L) {
       !file.exists(path) || dir.exists(path)) stop("Supply a local PDF file.")
   if (!is.numeric(page) || length(page) != 1L || !is.finite(page) ||
       page < 1 || page != floor(page)) stop("Invalid page number.")
+  path <- normalizePath(path, mustWork = TRUE)
+  prefix <- tryCatch(suppressWarnings(readBin(path, "raw", n = 1024L)),
+    error = function(e) stop("Cannot read the PDF file. Check file permissions.", call. = FALSE))
+  if (!length(prefix))
+    stop("The PDF file is empty. Download it again.", call. = FALSE)
+  if (!length(grepRaw("%PDF-", prefix, fixed = TRUE)))
+    stop("Not a PDF file. Select the actual PDF, not an HTML page or spreadsheet.",
+         call. = FALSE)
   if (!requireNamespace("pdftools", quietly = TRUE))
     stop("Install pdftools to read PDF files.")
-  pages <- pdftools::pdf_text(normalizePath(path, mustWork = TRUE))
+  diagnostics <- FALSE
+  pages <- tryCatch(withCallingHandlers(pdftools::pdf_text(path),
+    message = function(m) {
+      if (startsWith(conditionMessage(m), "PDF error")) {
+        diagnostics <<- TRUE
+        invokeRestart("muffleMessage")
+      }
+    }), error = function(e) NULL)
+  if (!length(pages))
+    stop("Cannot parse PDF. Check for damage, an incomplete download or password protection.",
+         call. = FALSE)
   if (page > length(pages)) stop("Page outside the PDF.")
+  if (diagnostics)
+    warning("PDF parser reported problems. Check extracted text against the original.", call. = FALSE)
   lines <- strsplit(pages[[page]], "\r\n|\n|\r")[[1L]]
   if (!length(lines) || all(blank(lines)))
     stop("No extractable text on the page. Scans need OCR first.")
@@ -104,6 +127,8 @@ pdf_table <- function(lines, path, page, start, end, header, breaks) {
 #' @export
 read_bps_pdf <- function(path, page = 1L, start, end, header = NULL, breaks = NULL) {
   if (missing(start) || missing(end)) stop("Select start and end using bps_pdf_lines().")
+  if (!is.numeric(start) || length(start) != 1L || !is.finite(start))
+    stop("Invalid body lines.")
   lines <- bps_pdf_lines(path, page)
   if (is.null(header)) header <- if (isTRUE(start == 1)) integer() else start - 1L
   pdf_table(lines, path, page, start, end, header, breaks)

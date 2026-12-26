@@ -49,9 +49,13 @@ bps_detect <- function(x, start = NULL, end = NULL) {
       v <- v[!blank(v)]
       if (blank(r[1L]) || !length(v)) return(FALSE)
       if (all(grepl("^\\([0-9]+\\)$", r[!blank(r)]))) return(FALSE)
+      # Match header labels, not place names such as "Kabupaten Karimun".
+      label <- tolower(gsub("[[:space:]]+", " ", r[1L]))
       if (all(!is.na(bps_year(v))) &&
-          grepl("wilayah|provinsi|kabupaten|region|tahun|kelompok|indikator|bulan",
-                r[1L], ignore.case = TRUE)) return(FALSE)
+          (grepl("^(tahun|kelompok|indikator|bulan)([ /(-]|$)", label) ||
+           grepl(paste0("^(nama )?(wilayah|daerah|region|provinsi|province|kabupaten|kab[.]?|kota|",
+                        "pulau|kecamatan|desa)( *[/(-].*| administrasi)?$"),
+                 label))) return(FALSE)
       first <- parse_bps(r[1L], "auto", symbols_bps)
       if (first$status %in% c("ok", "ambiguous") &&
           is.na(bps_year(r[1L]))) return(TRUE)
@@ -94,7 +98,7 @@ bps_header <- function(x, sep = "_", fill = TRUE) {
 #' @param path Path to an xls or xlsx file.
 #' @param sheet Sheet name or index.
 #' @param start,end Optional body boundaries relative to the read rectangle.
-#' @param header Header row indices or integer(0) for generated names.
+#' @param header Strictly increasing header row indices or integer(0) for generated names.
 #' @param range Optional Excel range passed to readxl.
 #' @return A data frame with metadata accessible through bps_log.
 #'   Excel numbers in homogeneous numeric columns retain numeric type.
@@ -120,7 +124,7 @@ read_bps <- function(path, sheet = 1, start = NULL, end = NULL,
       length(r) > 0L && !all(grepl("^\\([0-9]+\\)$", r))
     }, logical(1))]
   }
-  if (!is.numeric(header) || anyNA(header) ||
+  if (!is.numeric(header) || anyNA(header) || is.unsorted(header, strictly = TRUE) ||
       !all(header %in% seq_len(bounds[1L] - 1L))) stop("Invalid header rows.")
   d <- raw[rows, , drop = FALSE]
   d <- d[rowSums(!is.na(d)) > 0L, , drop = FALSE]

@@ -61,3 +61,30 @@ test_that("real PDF extraction selects a single page and supports cleaning", {
   grDevices::dev.off()
   expect_error(bps_pdf_lines(empty), "OCR")
 })
+
+test_that("wrong downloads are rejected before PDF parsing", {
+  f <- tempfile(fileext = ".pdf")
+  writeBin(raw(), f)
+  expect_error(bps_pdf_lines(f), "empty")
+  writeBin(charToRaw("<html>Download expired</html>"), f)
+  expect_error(bps_pdf_lines(f), "Not a PDF")
+  expect_error(read_bps_pdf(f, start = 2, end = 3), "Not a PDF")
+  expect_error(bps_auto(f, start = 2, end = 3), "Not a PDF")
+  writeBin(as.raw(c(80, 75, 3, 4, 0, 1)), f)
+  expect_error(bps_pdf_lines(f), "Not a PDF")
+  expect_error(read_bps_pdf(f, start = "2", end = 3), "body lines")
+})
+
+test_that("broken PDF signature alone does not count as a readable document", {
+  skip_if_not_installed("pdftools")
+  f <- tempfile(fileext = ".pdf")
+  writeBin(charToRaw("%PDF-1.7\ntruncated"), f)
+  err <- NULL
+  expect_silent(err <- tryCatch(bps_pdf_lines(f), error = identity))
+  expect_s3_class(err, "error")
+  expect_match(conditionMessage(err), "incomplete download")
+  valid <- system.file("extdata", "example.pdf", package = "bpsclean")
+  renamed <- tempfile(fileext = ".bin")
+  file.copy(valid, renamed)
+  expect_identical(bps_pdf_lines(renamed, 2), bps_pdf_lines(valid, 2))
+})

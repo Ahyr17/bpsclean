@@ -59,3 +59,17 @@ test_that("validation reports non-finite values and keys", {
   expect_setequal(bps_validate(x, "k")$issue,
                   c("duplicate_key", "duplicate_row", "missing_key", "empty_column", "nonfinite"))
 })
+
+test_that("year-like measures do not hide named districts or create spurious rows", {
+  for (label in c("Daerah", "Kabupaten/Kota", "Nama Provinsi", "Pulau", "Kota", "Bulan/Tahun", "Kelompok Komoditas")) {
+    x <- rbind(c(label, "2023", "2024"),
+               c("Kabupaten Karimun", "2010", "2055"),
+               c("Kota Batam", "1350", "1400"))
+    expect_equal(bps_detect(x), c(start = 2L, end = 3L))
+  }
+  x <- rbind(c("Province", "Value"), c("Provinsi Riau", "2020"), c("Aceh", "100"))
+  expect_equal(bps_detect(x), c(start = 2L, end = 3L))
+  f <- system.file("extdata", "example.xlsx", package = "bpsclean")
+  expect_error(read_bps(f, header = c(2,1)), "header")
+  expect_error(read_bps(f, header = c(1,1)), "header")
+})

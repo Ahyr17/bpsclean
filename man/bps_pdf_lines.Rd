@@ -17,6 +17,11 @@ A character vector named by line number. Spaces are retained.
 \description{
 Preview numbered lines of a text-based PDF page
 }
+\details{
+Checks the first 1024 bytes for a PDF signature before parsing.
+  Empty files, non-PDF downloads and unreadable documents produce
+  separate errors. The signature alone does not establish validity.
+}
 \examples{
 \dontrun{
 lines <- bps_pdf_lines("publication.pdf", page = 5)

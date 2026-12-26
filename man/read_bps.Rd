@@ -20,7 +20,7 @@ read_bps(
 
 \item{start, end}{Optional body boundaries relative to the read rectangle.}
 
-\item{header}{Header row indices or integer(0) for generated names.}
+\item{header}{Strictly increasing header row indices or integer(0) for generated names.}
 
 \item{range}{Optional Excel range passed to readxl.}
 }
