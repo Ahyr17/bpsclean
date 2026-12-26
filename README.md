@@ -2,6 +2,38 @@
 
 Paket R untuk membaca tabel Excel statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
 
+## Kode wilayah dan pencocokan nama
+
+```r
+library(bpsclean)
+bps_convert_code(c("2101", "2102", "2171"))
+bps_convert_code(c("21.02", "21.01"), from = "kemendagri")
+bps_match_region(c("Kab. Karimun", "Batm", "Tanjungpinang"), province = "21")
+bps_match_region(c("Bogor", "Kota Bogor", "Kabupaten Bogor"))
+bps_match_region("Kep. Riau", level = "province")
+```
+
+Kode BPS Karimun 2101 berpasangan dengan 21.02, sedangkan Bintan 2102 dengan 21.01. Masukkan kode sebagai teks supaya nol akhir seperti pada "11.10" tetap utuh. Satu baris keluaran mewakili satu masukan, termasuk bila ada duplikat. Periksa `status` sebelum menggabungkan data.
+
+| Hasil pencocokan nama | Arti |
+|---|---|
+| exact | Ada satu kecocokan setelah penyeragaman huruf, spasi dan tanda baca. |
+| review | Ada satu saran untuk diperiksa. Kode tetap kosong. |
+| ambiguous | Ada beberapa calon dengan jarak sama. Tentukan jenis wilayah atau provinsi. |
+| unmatched | Tidak ada calon yang memenuhi batas jarak. |
+| unknown_province | Provinsi tidak ditemukan dalam referensi. |
+| missing | Masukan kosong. |
+
+Gunakan `max_distance = 0` untuk menonaktifkan saran. Filter `province` menerima nama lengkap atau kode BPS provinsi. Contoh "Batm" bisa mengarah ke Batam atau Batu. Setelah verifikasi, jalankan ulang dengan nama yang benar. Nama daerah tidak diganti otomatis.
+
+### Cakupan dan asal referensi
+
+Referensi historis berasal dari SIPEDAS Direktorat Jenderal Hortikultura, Kementerian Pertanian, tabel [provinsi](https://sipedas.pertanian.go.id/bridgingprovinsi/index?_toga654c069=all) dan [kabupaten/kota](https://sipedas.pertanian.go.id/bridgingkabupaten/index?_toga654c069=all). Diakses 26 Desember 2026. Tahun berlaku setiap baris tidak tercantum. Kami memasangkan kode, merapikan ejaan berspasi seperti B A T A M, dan memisahkan jenis wilayah dari nama. Pembaruan data sumber tidak otomatis mengubah paket.
+
+- `bps_regions()` memuat 32 provinsi dan 472 kabupaten/kota di luar wilayah Papua. Daftar ini tidak menjamin kesesuaian dengan tahun observasi tertentu.
+- `bps_regions(historical = TRUE)` memuat 34 provinsi dan 514 kabupaten/kota termasuk kode Papua lama. Gunakan hanya bila pembagian wilayah sesuai dengan data. Kode hasil pemekaran Papua belum disediakan.
+- Untuk mengganti referensi, masukkan `ref` berupa data frame berisi kolom karakter `bps`, `kemendagri`, `name`, `type`, `province`. Gunakan nama dasar tanpa awalan, jenis `province`, `kabupaten` atau `kota`, dan kode provinsi BPS dua digit. Kode kabupaten/kota memakai format 2101 dan 21.02. Kode sumber yang memiliki lebih dari satu pasangan ditandai ambiguous. Kecamatan dan desa belum didukung.
+
 ## Coba dalam satu menit
 
 Di folder proyek, jalankan `devtools::load_all()`. Jika paket sudah terpasang, gunakan `library(bpsclean)`. Contoh berikut memakai data simulasi yang disertakan.

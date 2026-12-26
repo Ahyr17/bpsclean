@@ -1,0 +1,50 @@
+test_that("reference keys are unique and round-trip in both directions", {
+  r <- bps_regions(TRUE)
+  expect_equal(as.integer(table(factor(r$type, levels = c("province", "kabupaten", "kota")))),
+               c(34L, 416L, 98L))
+  expect_equal(nrow(bps_regions()), 504)
+  expect_false(anyDuplicated(r$bps) > 0)
+  expect_false(anyDuplicated(r$kemendagri) > 0)
+  expect_equal(bps_convert_code(r$bps, ref = r)$kemendagri, r$kemendagri)
+  expect_equal(bps_convert_code(r$kemendagri, "kemendagri", r)$bps, r$bps)
+  expect_equal(bps_convert_code("94")$status, "unmatched")
+  expect_equal(bps_convert_code("94", ref = r)$kemendagri, "91")
+})
+
+test_that("conversion handles formatting and refuses guesses", {
+  expect_equal(bps_convert_code(c(2101,2102,2171))$kemendagri, c("21.02","21.01","21.71"))
+  expect_equal(bps_convert_code(c("2102","11.10"),"kemendagri")$bps, c("2101","1102"))
+  expect_error(bps_convert_code(11.10,"kemendagri"), "text")
+  expect_equal(bps_convert_code(c("",NA,"2.1","9999"))$status,
+               c("missing","missing","invalid","unmatched"))
+  r <- bps_regions()
+  x <- bps_convert_code("21", ref = rbind(r, r[r$bps == "21", ]))
+  expect_equal(x$status, "ambiguous")
+  expect_true(is.na(x$kemendagri))
+  expect_equal(nrow(bps_convert_code(character())), 0)
+  expect_error(bps_convert_code(21, ref = data.frame(a = 1)), "character")
+})
+
+test_that("exact matches respect region type, aliases and province", {
+  z <- bps_match_region(c("Bogor","Kota Bogor","Kab. Bogor","Tanjungpinang"))
+  expect_equal(z$status, c("ambiguous","exact","exact","exact"))
+  expect_equal(z$bps, c(NA,"3271","3201","2172"))
+  expect_match(z$candidates[1], "3201.*3271")
+  expect_equal(bps_match_region("Kep. Riau",level="province")$bps, "21")
+  expect_equal(bps_match_region("Batam", province = "Kepulauan Riau")$bps, "2171")
+  expect_equal(bps_match_region("Batam", province = "99")$status,"unknown_province")
+  expect_equal(bps_match_region("Batam", province = "14", max_distance = 0)$status,"unmatched")
+  expect_equal(bps_match_region("Kabupaten Batam", province = 21)$status, "unmatched")
+  expect_equal(nrow(bps_match_region(character())), 0)
+})
+
+test_that("fuzzy matching never assigns a code automatically", {
+  z <- bps_match_region(c("Batm","Batm","Karimunn",NA,"","xyz"), c(NA,21,21,21,21,21))
+  expect_equal(z$status,c("ambiguous","review","review","missing","missing","unmatched"))
+  expect_match(z$candidates[2],"BATAM")
+  expect_equal(z$distance[2:3], c(1,1))
+  expect_true(all(is.na(z$bps) & is.na(z$kemendagri)))
+  expect_equal(bps_match_region("Batm",max_distance=0)$status,"unmatched")
+  expect_error(bps_match_region("test",max_distance=-1),"non-negative")
+  expect_error(bps_match_region("test",province=1:2),"one province")
+})

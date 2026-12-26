@@ -1,3 +1,9 @@
+# bpsclean 0.2.0
+
+* Add offline BPS and Kemendagri province and district code lookups.
+* Separate the historical Papua reference from the default lookup.
+* Suggest region names with type and province filters and flag ambiguous matches.
+
 # bpsclean 0.1.2
 
 * Reshape measures with `bps_long()` and retain input row and column references.
