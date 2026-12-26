@@ -22,7 +22,8 @@ bps_clean <- function(x, decimal = c("auto", ",", "."), numeric_cols = NULL,
   if (!is.null(meta$changes) || !is.null(meta$files) ||
       !identical(x, meta$original)) stop("Clean the original, unmodified table.")
   if (is.null(region_cols)) region_cols <- grep(
-    "wilayah|kabupaten|provinsi|^region$|^kab[.]|^kota$", names(x),
+    "^(([0-9]+|nama)[ _]+)?(wilayah|kabupaten|provinsi|region|kab[.]?|kota)([^[:alpha:]]|$)",
+    names(x),
     value = TRUE, ignore.case = TRUE)
   if (!all(c(region_cols, numeric_cols) %in% names(x))) stop("Unknown columns.")
   changes <- data.frame(row = integer(), column = character(), original = character(),

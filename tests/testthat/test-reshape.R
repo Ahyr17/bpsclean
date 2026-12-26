@@ -51,3 +51,15 @@ test_that("checks guard against invalid inputs and floating point artefacts", {
   expect_error(bps_check_total(x,"t",character()), "detail")
   expect_equal(nrow(bps_check_total(x[0, ], "t", "a")), 0)
 })
+
+test_that("indicator titles mentioning provinces are not region columns", {
+  d <- data.frame("38 Provinsi" = c("Kab. A", "B"),
+                  "Gini Menurut Provinsi_2025" = c("0.329","0.312"),
+                  "Tahunan_2025" = c("-", "-"), check.names = FALSE)
+  x <- bps_clean(d)
+  expect_equal(x[[1]][1], "Kabupaten A")
+  expect_equal(x[[2]], c(.329, .312))
+  expect_error(bps_long(x), "non-numeric")
+  y <- bps_long(bps_clean(d, numeric_cols = names(d)[-1]))
+  expect_equal(y$value, c(.329, NA, .312, NA))
+})

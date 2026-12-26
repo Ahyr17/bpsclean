@@ -48,6 +48,14 @@ Gunakan rincian yang saling lepas, mencakup seluruh komponen, dan memiliki satua
 
 Fungsi `bps_long()` memilih kolom dengan satu tahun pada label. Gunakan `cols = c("Nasi", "Teh")` untuk memilih sendiri kolom tanpa tahun. Kolom lainnya dipertahankan sebagai identitas. Periksa log sebelum mengubah bentuk tabel. Kolom `.row` dan `.column` merujuk ke posisi baris dan nama kolom pada tabel masukan.
 
+Jika ada kolom yang seluruhnya berisi tanda seperti `-`, periksa catatan BPS lebih dulu. Setelah memastikan tanda tersebut berarti data kosong, pilih kolom secara eksplisit. Contoh untuk tabel dengan satu kolom wilayah di awal dan sisanya ukuran per tahun:
+
+```r
+raw <- read_bps("gini.xlsx")
+d <- bps_clean(raw, numeric_cols = names(raw)[-1])
+panjang <- bps_long(d)
+```
+
 ## Ringkasan dan banyak sheet
 
 ```r
