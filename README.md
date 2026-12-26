@@ -389,3 +389,16 @@ subset(cek, flag)
 ```
 
 Gunakan `method = "mad"` untuk pendekatan median. Pencilan statistik perlu ditinjau. Nilai di luar batas substantif ditandai tersendiri. Kelompok kecil dan kelompok tanpa variasi yang memadai diberi status `insufficient` atau `zero_spread`. Data asli tidak diubah.
+
+## Menyamakan batas provinsi sebelum dan sesudah pemekaran Papua
+
+```r
+d <- data.frame(kode = c("91", "91", "92"), tahun = c(2020, 2024, 2024),
+                persen = c(20, 10, 30), penduduk = c(400, 100, 300))
+geo <- c("historical34", "current38", "current38")
+h <- bps_harmonize(d, "kode", "persen", geo, "weighted_mean",
+                   by = "tahun", weight = "penduduk")
+bps_log(h)$mapping
+```
+
+Tentukan cakupan dari metadata publikasi. Tahun saja tidak menentukan batas wilayah. Contoh simulasi menghasilkan 20 dan 25 persen pada batas lama. Gunakan bobot penyebut yang sesuai dan hanya gunakan `sum` untuk angka yang dapat dijumlahkan. Jangan merata-ratakan indeks komposit seperti IPM. Untuk setiap kelompok, kode BPS 91 dan 92 bergabung ke 91, sedangkan 94, 95, 96 dan 97 ke 94. Semua komponen kelompok terdampak harus ada. Nilai NA tetap membuat agregat NA. Fungsi tidak membagi angka historis ke wilayah baru atau menebak kode kabupaten.

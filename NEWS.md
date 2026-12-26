@@ -1,3 +1,8 @@
+# bpsclean 0.11.0
+
+* Harmonize province totals or denominator-weighted rates to historical
+  boundaries using the separate 34- and 38-province references.
+
 # bpsclean 0.10.0
 
 * Flag outliers with grouped IQR or MAD fences and explicit domain limits.
