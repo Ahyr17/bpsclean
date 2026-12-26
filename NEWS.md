@@ -1,3 +1,8 @@
+# bpsclean 0.13.0
+
+* Export tables to Excel, SPSS and Stata with read-back checks and a
+  mapping of original to portable column names. Existing files are protected.
+
 # bpsclean 0.12.0
 
 * Write a self-contained HTML report with missingness, validation issues,

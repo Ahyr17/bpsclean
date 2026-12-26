@@ -413,3 +413,17 @@ browseURL(f)
 ```
 
 Laporan dapat dibuka tanpa internet. Jumlah temuan validasi terpisah dari penanda pencilan. Persentase kosong menghitung NA termasuk NaN. Jalankan sebelum memfilter hasil yang memiliki log. Gunakan nama berkas baru karena laporan lama tidak ditimpa.
+
+## Ekspor Excel, SPSS, dan Stata
+
+Pasang dependensi opsional sekali dengan `install.packages(c("writexl", "haven"))`.
+
+```r
+d <- data.frame(kode = c("01", "02"), "RLS (tahun)" = c(8.2, NA), check.names = FALSE)
+bps_export(d, "hasil.xlsx")
+nama_spss <- bps_export(d, "hasil.sav")
+nama_stata <- bps_export(d, "hasil.dta")
+nama_stata
+```
+
+Setiap berkas dibaca kembali sebelum disalin ke tujuan baru. Excel mempertahankan nama kolom. SPSS dan Stata memakai nama portabel hingga 32 karakter. Simpan tabel pemetaan nama. Kode sebaiknya bertipe teks. Faktor menjadi label teks dan logika menjadi 0/1. Pada kolom teks, SPSS dan Stata memakai string kosong untuk NA, sedangkan Excel memakai NA untuk string kosong. Konversi ini memicu peringatan. Kolom tanggal dan kelas khusus perlu dikonversi secara eksplisit. Hanya kolom data yang diekspor. Log, atribut, dan nama baris tidak disertakan.
