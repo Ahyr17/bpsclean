@@ -103,6 +103,47 @@ subset(audit, status != "ok")
 names(attr(x, "metadata"))
 ```
 
+### Mengunduh beberapa indikator dan tahun
+
+Cari ID melalui `bps_search()` lalu tentukan satu domain untuk seluruh permintaan. Contoh ini memakai dua indikator nasional dengan dimensi yang berbeda.
+
+```r
+batch <- bps_download_many(
+  vars = c(70, 182), years = 2022:2023,
+  domain = "0000", on_error = "warn"
+)
+batch$report
+head(batch$data)
+batch$metadata[["70_2023"]]
+if (!is.null(batch$data)) {
+  audit <- attr(batch$data, "audit")
+  subset(audit, status != "ok")
+}
+```
+
+Fungsi membaca katalog periode sekali per indikator lalu mengunduh tiap pasangan secara berurutan. Secara default proses berhenti saat ada kegagalan. Dengan `on_error = "warn"`, periksa `batch$report` sebelum menganalisis hasil. Jika semua permintaan gagal, `batch$data` bernilai NULL.
+
+| Status | Arti |
+|---|---|
+| ok | Tabel berhasil dibaca. Lihat kolom non_ok untuk jumlah sel yang perlu diperiksa. |
+| unavailable | Tidak ada periode yang cocok dengan tahun. |
+| ambiguous | Lebih dari satu periode cocok dengan tahun. |
+| catalog_error | Katalog periode gagal dibaca. |
+| data_error | Unduhan, penguraian, atau verifikasi tabel gagal. |
+| skipped | Permintaan tersisa dihentikan setelah HTTP 401, 403, atau 429. |
+
+Gunakan pasangan `request_id` dan `cell_code` untuk menelusuri sel ke audit. Hasil berbentuk tabel panjang. Periksa arti dimensi, cakupan wilayah, subperiode, dan satuan sebelum menyusun panel. Contoh berikut hanya mengambil indikator 70 dari hasil di atas.
+
+```r
+if (any(batch$report$var_id == "70" & batch$report$status == "ok")) {
+  d <- subset(batch$data, var_id == "70")
+  p <- bps_panel(d, id = c("vertical_id", "breakdown_id", "subperiod_id"),
+                 year = "period", indicator = "var_id")
+}
+```
+
+### Memilih satu indikator
+
 Unduh langsung dengan `bps_download(keyword = "Garis Kemiskinan (Rupiah/Kapita/Bulan) Menurut Daerah", year = 2025)` jika pencarian menghasilkan satu indikator. Jika metadata satuan kosong, `unit` tetap `NA` meski judul memuat satuan. Jika pencarian seperti `bps_search("kemiskinan")` memberi beberapa hasil, pilih `var` dari kolom `var_id`. Tahun harus cocok persis dengan satu label periode. Pencarian membaca semua halaman secara default dengan batas 20 halaman. Persempit kata kunci atau naikkan `max_pages` jika perlu. Daftar domain layanan bisa berbeda dari 38 provinsi di `bps_regions()`.
 
 `bps_decode(x)` menguraikan sel yang tersedia tanpa mengisi kombinasi kosong. Kolom `vertical` bisa berisi kategori selain wilayah. Untuk memeriksa kode yang gagal, gunakan `bps_decode(x, strict = FALSE)`. Dimensi yang tidak dapat dipastikan menjadi NA dan `decode_status` mencatat `unmatched` atau `ambiguous`. Kolom `value_status` mencatat hasil pembacaan angka secara terpisah.

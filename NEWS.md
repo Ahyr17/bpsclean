@@ -1,3 +1,10 @@
+# bpsclean 0.9.0
+
+* Download multiple variables and calendar years with `bps_download_many()`.
+* Track status, cell counts, raw values and metadata by request.
+* Reuse the period catalog for each variable and stop further requests
+  on HTTP 401, 403 or 429.
+
 # bpsclean 0.8.0
 
 * Add `bps_panel()` to align indicators and years by explicit keys,

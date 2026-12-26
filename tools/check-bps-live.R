@@ -24,3 +24,17 @@ local({
   if (any(audit$status %in% c("invalid", "ambiguous")))
     warning("Check invalid or ambiguous cells before analysis.")
 })
+
+# Exercise multiple years without assuming a fixed number of subperiods.
+local({
+  batch <- bps_download_many(c(70, 182), 2022:2023)
+  d <- batch$data
+  a <- attr(d, "audit")
+  stopifnot(nrow(batch$report) == 4L, all(batch$report$status == "ok"),
+            identical(names(batch$metadata), batch$report$request_id),
+            identical(d$request_id, a$request_id),
+            identical(d$cell_code, a$cell_code),
+            identical(d$value_status, a$status),
+            sum(batch$report$rows) == nrow(d))
+  print(batch$report)
+})

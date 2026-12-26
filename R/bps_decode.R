@@ -113,6 +113,10 @@ bps_download <- function(keyword = NULL, year, domain = "0000", var = NULL,
   th <- periods$th_id[which(trimws(periods$period) == as.character(year))]
   if (length(th) != 1L)
     stop("No unique period for the requested year. Check bps_periods().")
+  download_period(var, domain, th, year)
+}
+
+download_period <- function(var, domain, th, year) {
   out <- bps_decode(bps_api_data(var, domain, th))
   if (any(out$var_id != as.character(var)) || any(out$th_id != th) ||
       anyNA(out$period) || any(trimws(out$period) != as.character(year)))
