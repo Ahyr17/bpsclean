@@ -2,6 +2,37 @@
 
 Paket R untuk membaca tabel Excel statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
 
+## Mengambil tabel dinamis dari Web API BPS
+
+Daftarkan akses melalui [portal BPS](https://webapi.bps.go.id/developer/). Simpan kunci sebagai variabel lingkungan `BPS_API_KEY` di luar repositori, misalnya pada `~/.Renviron` milik pengguna. Mulai ulang R setelah mengubah berkas itu. Jangan membagikan isi kunci atau URL permintaan lengkap. Hindari log HTTP terperinci karena BPS menempatkan kunci pada URL.
+
+```r
+library(bpsclean)
+stopifnot(nzchar(trimws(Sys.getenv("BPS_API_KEY"))))
+x <- bps_api_data(var = 145, domain = "0000", th = 100)
+head(x)
+audit <- attr(x, "audit")
+table(audit$status)
+subset(audit, status != "ok")
+names(attr(x, "metadata"))
+```
+
+ID contoh mengikuti [panduan Web API BPS](https://webapi.bps.go.id/documentation/). Gunakan ID variabel dan periode yang tersedia untuk domain tujuan. `th` adalah ID periode BPS. Jika `th = NULL`, segmen periode tidak dikirim dan ketersediaan data bergantung pada tabel. Tulis domain empat digit sebagai teks.
+
+Hasil selalu memiliki dua kolom. `cell_code` mempertahankan kode sel gabungan sebagai teks, termasuk nol di depan. Kode ini belum diuraikan menjadi dimensi wilayah, periode, dan indikator. Jangan langsung memasukkannya ke `bps_convert_code()`. Kolom `value` bertipe double. Atribut `metadata` menyimpan bagian lain respons selain `datacontent`.
+
+| Status audit | Arti |
+|---|---|
+| ok | Angka hingga, termasuk nol, desimal bertitik dan notasi ilmiah |
+| marker | Teks kosong, tanda minus tunggal atau tiga titik |
+| missing | JSON null |
+| ambiguous | Pemisah berupa koma, spasi atau format angka campuran |
+| invalid | Nilai tidak didukung, misalnya boolean atau angka di luar rentang |
+
+Selain `ok`, hasil numerik menjadi NA. `value_raw` adalah representasi teks sesudah JSON dibaca, sehingga bentuk penulisan asli angka JSON bisa berubah. Ambil atribut audit sebelum menyaring atau mengurutkan hasil. Cocokkan lewat `cell_code` bila urutan baris sudah berubah. Untuk mempertahankan atribut saat menyimpan gunakan `saveRDS()`.
+
+Tes rutin menggunakan respons simulasi. Untuk memeriksa koneksi secara terpisah, jalankan `source("tools/check-bps-live.R")` di folder proyek dengan kunci aktif. Skrip memeriksa struktur dan menghitung status tanpa mencetak URL. Bandingkan nilai yang akan dipakai untuk analisis dengan tabel sumber BPS pada periode dan wilayah yang sama.
+
 ## Kode wilayah dan pencocokan nama
 
 ```r

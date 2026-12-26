@@ -1,3 +1,11 @@
+# bpsclean 0.4.0
+
+* Add `bps_api_data()` for BPS dynamic tables with character cell codes,
+  double values, a cell-level audit and response metadata.
+* Validate inputs, reject duplicate codes, and report HTTP failures without
+  printing the request URL.
+* Add offline HTTP and JSON tests and a separate opt-in live check.
+
 # bpsclean 0.3.0
 
 * Supply 38 province code pairs and retain the historical 34-province
