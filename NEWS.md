@@ -1,3 +1,9 @@
+# bpsclean 0.8.0
+
+* Add `bps_panel()` to align indicators and years by explicit keys,
+  reject duplicate observations and trace missing cells to their inputs.
+* Show the missing path and a file picker hint in `bps_auto()`.
+
 # bpsclean 0.7.0
 
 * Add `bps_auto()` to read, clean and validate one data frame, Excel sheet

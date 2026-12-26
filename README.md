@@ -2,6 +2,33 @@
 
 Paket R untuk membaca tabel Excel dan PDF statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
 
+## Menggabungkan indikator dan tahun
+
+`bps_panel()` menyusun satu baris per kombinasi wilayah dan tahun yang muncul di data. Untuk tabel lebar, gunakan `bps_long()` terlebih dahulu.
+
+```r
+library(bpsclean)
+d <- data.frame(kode = c("01", "02"), APS_2024 = c(81, 80),
+                APS_2025 = c(82, 83), RLS_2024 = c(9, 10))
+panel <- bps_panel(bps_long(d), id = "kode")
+panel
+subset(bps_log(panel)$cells, status != "observed")
+```
+
+Jika setiap indikator ada di tabel terpisah, beri nama pada elemen daftar. Urutan baris boleh berbeda. Untuk menumpuk beberapa tahun dengan kolom `indicator` yang sudah terisi, gunakan daftar tanpa nama.
+
+```r
+aps <- data.frame(kode = c("01", "02"), year = 2024, value = c(81, 80), unit = "%")
+rls <- data.frame(kode = c("02", "01"), year = 2024, value = c(10, 9), unit = "tahun")
+p <- bps_panel(list(APS = aps, RLS = rls), id = "kode", strict = TRUE)
+bps_log(p)$units
+```
+
+- `missing` berarti baris sumber ada tetapi nilainya NA. `absent` berarti indikator tidak memiliki baris untuk kunci itu. Keduanya tampil sebagai NA. Gunakan `strict = TRUE` untuk menolak keduanya.
+- `input` dan `input_row` menunjuk tabel dan posisi baris masukan. Periksa log sebelum mengurutkan atau memfilter hasil.
+- Sertakan semua dimensi yang relevan di `id`, misalnya `c("kode", "jenis_kelamin")`. Duplikat kunci untuk satu indikator atau label satuan berbeda pada indikator yang sama menghentikan proses.
+- Pastikan sendiri kesetaraan wilayah dan satuan antartahun. Kode teks "01" dan "1" berbeda. Fungsi ini tidak mengunduh data, menyelaraskan pemekaran, atau membuat kombinasi wilayah dan tahun yang sama sekali tidak muncul.
+
 ## Baca, bersihkan, dan periksa satu tabel
 
 ```r

@@ -45,8 +45,11 @@ bps_auto <- function(x, ..., decimal = c("auto", ",", "."), numeric_cols = NULL,
     raw <- x
   } else {
     if (!is.character(x) || length(x) != 1L || is.na(x) ||
-        !file.exists(x) || dir.exists(x))
+        !nzchar(trimws(x)) || dir.exists(x))
       stop("Supply a data frame or one existing local file.")
+    if (!file.exists(x))
+      stop("File not found: ", x, ". Supply an existing path or use bps_auto(file.choose()).",
+           call. = FALSE)
     ext <- tolower(tools::file_ext(x))
     reader <- switch(ext, xls = , xlsx = read_bps, pdf = read_bps_pdf,
                      stop("Supported formats are xls, xlsx and PDF."))
