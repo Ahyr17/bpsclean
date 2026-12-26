@@ -1,3 +1,8 @@
+# bpsclean 0.12.0
+
+* Write a self-contained HTML report with missingness, validation issues,
+  optional outlier checks and panel coverage.
+
 # bpsclean 0.11.0
 
 * Harmonize province totals or denominator-weighted rates to historical

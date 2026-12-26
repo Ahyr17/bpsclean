@@ -402,3 +402,14 @@ bps_log(h)$mapping
 ```
 
 Tentukan cakupan dari metadata publikasi. Tahun saja tidak menentukan batas wilayah. Contoh simulasi menghasilkan 20 dan 25 persen pada batas lama. Gunakan bobot penyebut yang sesuai dan hanya gunakan `sum` untuk angka yang dapat dijumlahkan. Jangan merata-ratakan indeks komposit seperti IPM. Untuk setiap kelompok, kode BPS 91 dan 92 bergabung ke 91, sedangkan 94, 95, 96 dan 97 ke 94. Semua komponen kelompok terdampak harus ada. Nilai NA tetap membuat agregat NA. Fungsi tidak membagi angka historis ke wilayah baru atau menebak kode kabupaten.
+
+## Laporan kualitas data HTML
+
+```r
+d <- data.frame(kode = c("01", "02", "03", "04", "05"), APS = c(78, 80, 82, 98, NA))
+f <- tempfile(fileext = ".html")
+bps_report(d, f, key = "kode", cols = "APS", title = "Pemeriksaan APS")
+browseURL(f)
+```
+
+Laporan dapat dibuka tanpa internet. Jumlah temuan validasi terpisah dari penanda pencilan. Persentase kosong menghitung NA termasuk NaN. Jalankan sebelum memfilter hasil yang memiliki log. Gunakan nama berkas baru karena laporan lama tidak ditimpa.
