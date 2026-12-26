@@ -52,6 +52,9 @@ bps_detect <- function(x, start = NULL, end = NULL) {
       if (all(!is.na(bps_year(v))) &&
           grepl("wilayah|provinsi|kabupaten|region|tahun|kelompok|indikator|bulan",
                 r[1L], ignore.case = TRUE)) return(FALSE)
+      first <- parse_bps(r[1L], "auto", symbols_bps)
+      if (first$status %in% c("ok", "ambiguous") &&
+          is.na(bps_year(r[1L]))) return(TRUE)
       p <- parse_bps(v, "auto", symbols_bps)
       any(p$status %in% c("ok", "ambiguous", "missing"))
     })

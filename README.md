@@ -18,6 +18,26 @@ bps_log(d)$notes
 
 Kolom pertama berisi Kabupaten Karimun dan Kota Batam. Nilai tahun 2024 menjadi 1234.5 dan 1234.567. Tanda minus tunggal di tahun 2025 menjadi NA dan tetap tercatat di log.
 
+## Ringkasan dan banyak sheet
+
+```r
+bps_summary(d)
+tabs <- read_bps_sheets(f, clean = TRUE)
+lapply(tabs, bps_summary)
+```
+
+Setiap kolom mendapat satu baris ringkasan. Misalnya 4 nilai kosong dari 38 provinsi menghasilkan 10,53% pada kolom PDRB. Kolom `markers` menghitung simbol yang diubah menjadi NA, sedangkan `missing` juga mencakup NA yang sudah ada. Kolom `numbers` menghitung tindakan number di log. Periksa sel bertanda `review` di `bps_log(d)$changes`. Jalankan ringkasan sebelum mengubah tabel.
+
+```r
+# Untuk workbook dengan lembar data dan lembar catatan
+tabs <- read_bps_sheets("tabel.xlsx", clean = TRUE, on_error = "warn")
+names(tabs)
+attr(tabs, "errors")
+lapply(tabs, bps_validate)
+```
+
+Hasil berupa daftar tabel sesuai nama sheet. Secara bawaan kegagalan satu sheet menghentikan proses. Mode `warn` mempertahankan sheet yang berhasil dan melaporkan kegagalan. Gunakan `sheets = c(1, 3)` untuk memilih lembar tertentu. Untuk tata letak yang berbeda, gunakan `read_bps()` per lembar dengan batas masing-masing.
+
 ## Memilih format angka
 
 | Masukan teks | Pilihan | Hasil |
