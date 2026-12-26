@@ -1,3 +1,7 @@
+# bpsclean 0.10.0
+
+* Flag outliers with grouped IQR or MAD fences and explicit domain limits.
+
 # bpsclean 0.9.0
 
 * Download multiple variables and calendar years with `bps_download_many()`.

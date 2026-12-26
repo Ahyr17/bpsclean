@@ -379,3 +379,13 @@ Tautan berikut mengarah ke tabel publik. Berkas asli tidak dibundel. Saat menguj
 - [Kemiskinan](https://www.bps.go.id/id/statistics-table/2/MTg1IzI%3D/jumlah-penduduk-miskin-ribu-jiwa-menurut-provinsi-dan-daerah.html)
 - [Pertumbuhan penduduk](https://www.bps.go.id/id/statistics-table/2/MTk3NiMy/laju-pertumbuhan-penduduk-menurut-provinsi.html)
 - [PDRB per kapita](https://www.bps.go.id/id/statistics-table/3/YWtoQlRVZzNiMU5qU1VOSlRFeFZiRTR4VDJOTVVUMDkjMw%3D%3D/per-capita-gross-regional-domestic-product-at-current-market-prices-by-province--thousand-rupiahs---2024.html)
+
+## Memeriksa pencilan
+
+```r
+d <- data.frame(tahun = rep(2024, 6), APS = c(72, 74, 75, 76, 97, 103))
+cek <- bps_outliers(d, "APS", by = "tahun", limits = c(0, 100))
+subset(cek, flag)
+```
+
+Gunakan `method = "mad"` untuk pendekatan median. Pencilan statistik perlu ditinjau. Nilai di luar batas substantif ditandai tersendiri. Kelompok kecil dan kelompok tanpa variasi yang memadai diberi status `insufficient` atau `zero_spread`. Data asli tidak diubah.
