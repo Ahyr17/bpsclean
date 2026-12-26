@@ -2,6 +2,33 @@
 
 Paket R untuk membaca tabel Excel dan PDF statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
 
+## Baca, bersihkan, dan periksa satu tabel
+
+```r
+library(bpsclean)
+f <- system.file("extdata", "example.xlsx", package = "bpsclean")
+hasil <- bps_auto(f, key = "Kabupaten/Kota")
+bps_summary(hasil)
+bps_log(hasil)$issues
+bps_log(hasil)$changes
+```
+
+Untuk workbook dengan beberapa sheet, pilih satu lewat `sheet = "Nama sheet"`. Gunakan `read_bps_sheets(f, clean = TRUE)` untuk membaca semua sheet secara terpisah. Untuk PDF, pilih baris dari pratinjau terlebih dahulu.
+
+```r
+d <- data.frame(ref = c("01", "02"), nilai = c("1.234", "..."))
+hasil <- bps_auto(d, key = "ref", decimal = ",", strict = TRUE)
+
+pdf <- system.file("extdata", "example.pdf", package = "bpsclean")
+if (requireNamespace("pdftools", quietly = TRUE)) {
+  tabel <- bps_auto(pdf, page = 2, start = 2, end = 3, header = 1)
+}
+```
+
+Secara default angka ambigu seperti `1.234` tetap berupa teks dan memicu peringatan. Gunakan `decimal = ","` jika titik adalah pemisah ribuan. Kolom kunci teks dilewati saat konversi angka otomatis. Nama wilayah masih dapat dirapikan. Untuk menjaga ejaan asli, gunakan `region_cols = character()`.
+
+Periksa `bps_log(hasil)$issues` sebelum memfilter. Masalah pembacaan angka merujuk ke posisi sumber, sedangkan duplikat dan kunci kosong merujuk ke posisi hasil. Opsi `strict = TRUE` menghentikan proses jika validasi menemukan masalah. Tidak ada penghapusan duplikat atau pengisian nilai hilang otomatis. Untuk data API, periksa juga `attr(hasil, "audit")`.
+
 ## Membaca satu tabel PDF
 
 Pasang `install.packages("pdftools")` sekali untuk fitur PDF. Contoh berikut memakai data simulasi bawaan paket.

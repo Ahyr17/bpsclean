@@ -14,7 +14,10 @@
 #' @export
 bps_clean <- function(x, decimal = c("auto", ",", "."), numeric_cols = NULL,
                       region_cols = NULL, markers = symbols_bps) {
-  decimal <- match.arg(decimal)
+  clean_table(x, match.arg(decimal), numeric_cols, region_cols, markers, NULL)
+}
+
+clean_table <- function(x, decimal, numeric_cols, region_cols, markers, key) {
   if (!is.data.frame(x) || anyDuplicated(names(x))) stop("Need uniquely named columns.")
   meta <- attr(x, "bps", exact = TRUE)
   attr(x, "bps") <- NULL
@@ -39,7 +42,7 @@ bps_clean <- function(x, decimal = c("auto", ",", "."), numeric_cols = NULL,
     } else {
       if (!is.null(numeric_cols) && !nm %in% numeric_cols) next
       if (is.null(numeric_cols) &&
-          (grepl("(^|[^a-z])(kode|code|id|no|nomor|nik|nip|zip)([^a-z]|$)", nm,
+          (nm %in% key || grepl("(^|[^a-z])(kode|code|id|no|nomor|nik|nip|zip)([^a-z]|$)", nm,
                  ignore.case = TRUE) || any(grepl("^0[0-9]+$", trimws(raw))))) next
       p <- parse_bps(raw, decimal, markers)
       idx <- meta$numeric_cells[[nm]]$index
@@ -84,7 +87,7 @@ bps_log <- function(x) attr(x, "bps", exact = TRUE)
 #' Check a table for problems requiring review
 #'
 #' @param x A data frame. Validate immediately after cleaning.
-#' @param key Optional names defining a unique key.
+#' @param key Optional names defining a unique key. NA and blank text count as missing.
 #' @return A data frame of file, row, column and issue. Row is a source
 #'   rectangle position for parsing issues, otherwise an output position.
 #'   NA row means a column-level issue.
@@ -109,7 +112,12 @@ bps_validate <- function(x, key = NULL) {
   add(which(duplicated(x)), "", "duplicate_row")
   if (length(key)) {
     add(which(duplicated(x[key])), paste(key, collapse = "+"), "duplicate_key")
-    add(which(!stats::complete.cases(x[key])), paste(key, collapse = "+"), "missing_key")
+    missing_key <- !stats::complete.cases(x[key])
+    for (nm in key) {
+      v <- x[[nm]]
+      if (is.character(v) || is.factor(v)) missing_key <- missing_key | blank(v)
+    }
+    add(which(missing_key), paste(key, collapse = "+"), "missing_key")
   }
   for (j in seq_along(x)) {
     v <- x[[j]]

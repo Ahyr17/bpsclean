@@ -1,6 +1,6 @@
 Package: bpsclean
 Title: Cleaning and Standardizing Indonesian Official Statistics Tables
-Version: 0.6.0
+Version: 0.7.0
 Authors@R:
     person("Ahyar Mohnezir", "Kiat",
            email = "ahyar.izhhar@gmail.com",
@@ -19,6 +19,7 @@ Imports:
     httr2 (>= 1.0.0),
     jsonlite,
     readxl,
+    tools,
     utils
 Suggests:
     pdftools,

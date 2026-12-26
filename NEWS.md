@@ -1,3 +1,10 @@
+# bpsclean 0.7.0
+
+* Add `bps_auto()` to read, clean and validate one data frame, Excel sheet
+  or aligned PDF table while retaining source locations and issues.
+* Protect text keys from implicit numeric conversion in `bps_auto()`.
+* Treat empty and whitespace-only text as missing in key validation.
+
 # bpsclean 0.6.0
 
 * Preview numbered text lines with `bps_pdf_lines()` and import an aligned

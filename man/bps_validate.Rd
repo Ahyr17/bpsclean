@@ -9,7 +9,7 @@ bps_validate(x, key = NULL)
 \arguments{
 \item{x}{A data frame. Validate immediately after cleaning.}
 
-\item{key}{Optional names defining a unique key.}
+\item{key}{Optional names defining a unique key. NA and blank text count as missing.}
 }
 \value{
 A data frame of file, row, column and issue. Row is a source
