@@ -106,7 +106,7 @@ bps_validate <- function(x, key = NULL) {
   logs <- if (is.null(m$files)) list(m) else m$files
   for (log in logs) {
     z <- log$changes
-    ii <- which(z$action %in% c("ambiguous", "invalid", "overflow", "markers_only"))
+    ii <- which(z$action %in% c("ambiguous", "invalid", "overflow", "precision_loss", "markers_only"))
     add(z$row[ii], z$column[ii], z$action[ii], if (is.null(log$file)) NA_character_ else log$file)
   }
   add(which(duplicated(x)), "", "duplicate_row")

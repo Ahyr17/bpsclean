@@ -116,10 +116,14 @@ bps_match_region <- function(x, province = NULL, level = c("district", "province
   n <- length(input)
   if (is.null(province)) province <- NA_character_
   if (!length(province) %in% c(1L, n)) stop("Supply one province or one per row.")
-  p <- rep_len(as.character(province), n)
+  p <- trimws(rep_len(as.character(province), n))
   prov <- ref[ref$type == "province", , drop = FALSE]
   named <- !is.na(p) & !grepl("^[0-9]{2}$", p)
-  p[named] <- prov$bps[match(region_key(p[named]), region_key(prov$name))]
+  province_names <- sub("^PROV(INSI)?([.] *| +)", "", toupper(p[named]))
+  prov_keys <- region_key(prov$name)
+  matches <- match(region_key(province_names), prov_keys)
+  matches[prov_keys[matches] %in% prov_keys[duplicated(prov_keys)]] <- NA_integer_
+  p[named] <- prov$bps[matches]
   invalid_p <- (named & is.na(p)) | (!is.na(p) & !p %in% ref$province)
   pool <- ref[(ref$type == "province") == (level == "province"), , drop = FALSE]
   keys <- region_key(pool$name)

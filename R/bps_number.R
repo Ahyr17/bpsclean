@@ -24,6 +24,8 @@ parse_bps <- function(x, decimal, markers) {
   if (is.numeric(x)) return(list(value = x, status = rep("ok", length(x))))
   raw <- trimws(as.character(x))
   z <- strip_mark(bps_missing(raw, markers))
+  # Only a nonempty marker can be recognized after removing a footnote.
+  z[z %in% setdiff(markers, c("", NA_character_))] <- NA_character_
   z <- gsub("[\u00a0\u202f]", " ", z)
   space <- grepl("^[+-]?[0-9]{1,3}( [0-9]{3})+([.,][0-9]+)?$", z)
   z[space] <- gsub(" ", "", z[space], fixed = TRUE)
@@ -42,6 +44,17 @@ parse_bps <- function(x, decimal, markers) {
   if (decimal == "auto") status[ambiguous] <- "ambiguous"
   status[is.infinite(out)] <- "overflow"
   out[is.infinite(out)] <- NA_real_
+  # Check the original digits before accepting large values rounded by R.
+  large <- which(abs(out) >= 2^53)
+  if (length(large)) {
+    literal <- ifelse(id[large],
+      chartr(",", ".", gsub(".", "", z[large], fixed = TRUE)),
+      gsub(",", "", z[large], fixed = TRUE))
+    digits <- sub("[.]0+$", "", sub("^[+-]?0*", "", literal))
+    loss <- large[digits != sprintf("%.0f", abs(out[large]))]
+    status[loss] <- "precision_loss"
+    out[loss] <- NA_real_
+  }
   list(value = out, status = status)
 }
 
@@ -54,6 +67,8 @@ parse_bps <- function(x, decimal, markers) {
 #' @param strict Stop instead of warning on unrecognized numbers.
 #' @return A numeric vector. Rejected values become NA with a warning
 #'   unless strict is TRUE. Numeric input is left unchanged.
+#'   Text at or above 2^53 in magnitude must round-trip as an exact
+#'   whole number. Keep long identifiers as text.
 #' @examples
 #' bps_number(c("1.234,56", "2.500", "-"))
 #' bps_number("0.329", decimal = ".")
@@ -64,6 +79,8 @@ bps_number <- function(x, decimal = c(",", ".", "auto"),
   bad <- which(!parsed$status %in% c("ok", "missing"))
   if (length(bad)) {
     msg <- paste("Invalid or ambiguous number at position", paste(bad, collapse = ", "))
+    if (any(parsed$status == "precision_loss"))
+      msg <- paste(msg, "(risk of precision loss, keep large identifiers as text)")
     if (strict) stop(msg, call. = FALSE) else warning(msg, call. = FALSE)
   }
   parsed$value

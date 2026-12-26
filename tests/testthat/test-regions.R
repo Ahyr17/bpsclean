@@ -48,3 +48,24 @@ test_that("fuzzy matching never assigns a code automatically", {
   expect_error(bps_match_region("test",max_distance=-1),"non-negative")
   expect_error(bps_match_region("test",province=1:2),"one province")
 })
+
+test_that("province filters tolerate prefixes and do not resolve name ties by order", {
+  x <- bps_match_region(rep("Batam", 4),
+                        c(" 21 ", "Provinsi Kepulauan Riau", "Prov. Kep. Riau", "Provinsi Riau"))
+  expect_identical(x$bps, c(rep("2171", 3), NA_character_))
+  r <- bps_regions()
+  r$name[r$bps == "14"] <- r$name[r$bps == "21"]
+  z <- bps_match_region("Batam", province = "Kepulauan Riau", ref = r)
+  expect_true(is.na(z$bps))
+  expect_identical(z$status, "unknown_province")
+})
+
+test_that("qualified district names round-trip in both reference snapshots", {
+  for (historical in c(TRUE, FALSE)) {
+    ref <- bps_regions(historical)
+    d <- ref[ref$type != "province", ]
+    z <- bps_match_region(paste(d$type, d$name), province = d$province, ref = ref)
+    expect_identical(z$bps, d$bps)
+    expect_identical(z$kemendagri, d$kemendagri)
+  }
+})

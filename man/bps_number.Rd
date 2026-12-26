@@ -24,6 +24,8 @@ Auto mode rejects ambiguous strings such as 1.234.}
 \value{
 A numeric vector. Rejected values become NA with a warning
   unless strict is TRUE. Numeric input is left unchanged.
+  Text at or above 2^53 in magnitude must round-trip as an exact
+  whole number. Keep long identifiers as text.
 }
 \description{
 Parse numbers with explicit or inferred decimal separators

@@ -60,7 +60,7 @@ bps_detect <- function(x, start = NULL, end = NULL) {
       if (first$status %in% c("ok", "ambiguous") &&
           is.na(bps_year(r[1L]))) return(TRUE)
       p <- parse_bps(v, "auto", symbols_bps)
-      any(p$status %in% c("ok", "ambiguous", "missing"))
+      any(p$status %in% c("ok", "ambiguous", "missing", "precision_loss", "overflow"))
     })
     start <- which(ok)[1L]
   }

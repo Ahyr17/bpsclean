@@ -31,7 +31,7 @@ bps_summary <- function(x) {
              missing = missing,
              missing_pct = if (n) round(100 * missing / n, 2) else
                rep(NA_real_, length(columns)),
-             review = count(c("invalid", "overflow", "ambiguous", "markers_only")),
+             review = count(c("invalid", "overflow", "precision_loss", "ambiguous", "markers_only")),
              stringsAsFactors = FALSE)
 }
 
