@@ -1,3 +1,12 @@
+# bpsclean 0.3.0
+
+* Supply 38 province code pairs and retain the historical 34-province
+  snapshot separately. Current Papua district codes remain unassigned.
+* Add `bps_split()` for the four Papua province splits in 2022.
+* Add `bps_check_units()` to flag scale, denominator and unit mismatches.
+* The historical data file moved from regions.csv to regions34.csv.
+  Prefer bps_regions(historical = TRUE) to direct file access.
+
 # bpsclean 0.2.0
 
 * Add offline BPS and Kemendagri province and district code lookups.

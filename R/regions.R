@@ -1,20 +1,27 @@
 #' Regional reference for BPS and Kemendagri identifiers
 #'
-#' @param historical Include Papua under the older 34-province boundaries.
+#' @param historical Use the separate 34-province historical snapshot.
 #' @return A data frame of character fields bps, kemendagri, name, type
-#'   and province (BPS province code). The default excludes the two old
-#'   Papua provinces and their districts. This snapshot is not a live register.
-#' @source Ministry of Agriculture SIPEDAS, Bridgingprovinsi and
-#'   Bridgingkabupaten. See README for coverage and limitations.
+#'   and province (BPS province code). The default combines 38 verified province pairs
+#'   with 472 legacy district pairs outside Papua. No Papua district codes
+#'   are supplied in the default reference. This is not a live register.
+#' @source BPS SIRUSA variable 225782, Kemendagri BPSDM report 297,
+#'   and Ministry of Agriculture SIPEDAS. See README for coverage and limitations.
 #' @examples
 #' subset(bps_regions(), province == "21")
 #' @export
 bps_regions <- function(historical = FALSE) {
   if (!is.logical(historical) || length(historical) != 1L || is.na(historical))
     stop("historical must be TRUE or FALSE.")
-  path <- system.file("extdata", "regions.csv", package = "bpsclean", mustWork = TRUE)
-  ref <- utils::read.csv(path, colClasses = "character", na.strings = character())
-  if (!historical) ref <- ref[!ref$province %in% c("91", "94"), , drop = FALSE]
+  read_ref <- function(file) {
+    path <- system.file("extdata", file, package = "bpsclean", mustWork = TRUE)
+    utils::read.csv(path, colClasses = "character", na.strings = character())
+  }
+  ref <- read_ref("regions34.csv")
+  if (!historical) {
+    keep <- ref$type != "province" & !ref$province %in% c("91", "94")
+    ref <- rbind(read_ref("provinces38.csv"), ref[keep, , drop = FALSE])
+  }
   rownames(ref) <- NULL
   ref
 }

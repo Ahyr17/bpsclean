@@ -4,19 +4,20 @@
 \alias{bps_regions}
 \title{Regional reference for BPS and Kemendagri identifiers}
 \source{
-Ministry of Agriculture SIPEDAS, Bridgingprovinsi and
-  Bridgingkabupaten. See README for coverage and limitations.
+BPS SIRUSA variable 225782, Kemendagri BPSDM report 297,
+  and Ministry of Agriculture SIPEDAS. See README for coverage and limitations.
 }
 \usage{
 bps_regions(historical = FALSE)
 }
 \arguments{
-\item{historical}{Include Papua under the older 34-province boundaries.}
+\item{historical}{Use the separate 34-province historical snapshot.}
 }
 \value{
 A data frame of character fields bps, kemendagri, name, type
-  and province (BPS province code). The default excludes the two old
-  Papua provinces and their districts. This snapshot is not a live register.
+  and province (BPS province code). The default combines 38 verified province pairs
+  with 472 legacy district pairs outside Papua. No Papua district codes
+  are supplied in the default reference. This is not a live register.
 }
 \description{
 Regional reference for BPS and Kemendagri identifiers

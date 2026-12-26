@@ -2,12 +2,12 @@ test_that("reference keys are unique and round-trip in both directions", {
   r <- bps_regions(TRUE)
   expect_equal(as.integer(table(factor(r$type, levels = c("province", "kabupaten", "kota")))),
                c(34L, 416L, 98L))
-  expect_equal(nrow(bps_regions()), 504)
+  expect_equal(nrow(bps_regions()), 510)
   expect_false(anyDuplicated(r$bps) > 0)
   expect_false(anyDuplicated(r$kemendagri) > 0)
   expect_equal(bps_convert_code(r$bps, ref = r)$kemendagri, r$kemendagri)
   expect_equal(bps_convert_code(r$kemendagri, "kemendagri", r)$bps, r$bps)
-  expect_equal(bps_convert_code("94")$status, "unmatched")
+  expect_equal(bps_convert_code("9401")$status, "unmatched")
   expect_equal(bps_convert_code("94", ref = r)$kemendagri, "91")
 })
 

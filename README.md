@@ -30,9 +30,52 @@ Gunakan `max_distance = 0` untuk menonaktifkan saran. Filter `province` menerima
 
 Referensi historis berasal dari SIPEDAS Direktorat Jenderal Hortikultura, Kementerian Pertanian, tabel [provinsi](https://sipedas.pertanian.go.id/bridgingprovinsi/index?_toga654c069=all) dan [kabupaten/kota](https://sipedas.pertanian.go.id/bridgingkabupaten/index?_toga654c069=all). Diakses 26 Desember 2026. Tahun berlaku setiap baris tidak tercantum. Kami memasangkan kode, merapikan ejaan berspasi seperti B A T A M, dan memisahkan jenis wilayah dari nama. Pembaruan data sumber tidak otomatis mengubah paket.
 
-- `bps_regions()` memuat 32 provinsi dan 472 kabupaten/kota di luar wilayah Papua. Daftar ini tidak menjamin kesesuaian dengan tahun observasi tertentu.
-- `bps_regions(historical = TRUE)` memuat 34 provinsi dan 514 kabupaten/kota termasuk kode Papua lama. Gunakan hanya bila pembagian wilayah sesuai dengan data. Kode hasil pemekaran Papua belum disediakan.
+- `bps_regions()` menyediakan 38 pasangan kode provinsi berdasarkan [BPS SIRUSA, variabel 225782](https://sirusa.bps.go.id/metadata/variabel/b3cc6636-8cf9-9c1c-6be4-d37e22fc02f0) dan [BPSDM Kemendagri, laporan 297, halaman PDF 53](https://bpsdm.kemendagri.go.id/getdownloadlaporan/297#page=53). Keduanya diakses pada 26 Desember 2026. Nama mengikuti BPS, termasuk Kepulauan Bangka Belitung yang ditulis Bangka Belitung pada daftar Kemendagri. Data ada di `inst/extdata/provinces38.csv`.
+- Untuk kompatibilitas, 472 pasangan kabupaten/kota di luar Papua tetap berasal dari SIPEDAS. Tahun berlaku masing-masing belum diverifikasi ulang. Seluruh kode kabupaten/kota di enam provinsi Papua dikecualikan dari mode standar. Kode yang tidak ditemukan menghasilkan `unmatched`.
+- `bps_regions(historical = TRUE)` membaca berkas terpisah `inst/extdata/regions34.csv` yang memuat 34 provinsi dan 514 kabupaten/kota lama. Contoh penggunaannya adalah `bps_convert_code("9401", ref = bps_regions(TRUE))`. Pilih referensi berdasarkan cakupan publikasi. Tahun observasi saja tidak menentukan batas wilayah yang dipakai.
 - Untuk mengganti referensi, masukkan `ref` berupa data frame berisi kolom karakter `bps`, `kemendagri`, `name`, `type`, `province`. Gunakan nama dasar tanpa awalan, jenis `province`, `kabupaten` atau `kota`, dan kode provinsi BPS dua digit. Kode kabupaten/kota memakai format 2101 dan 21.02. Kode sumber yang memiliki lebih dari satu pasangan ditandai ambiguous. Kecamatan dan desa belum didukung.
+
+## Pemekaran provinsi Papua tahun 2022
+
+```r
+bps_split(c("94", "95", "92", "21"))
+bps_split(c("9401", "9107", "9171"), historical = TRUE)
+bps_split("91.01", from = "kemendagri", historical = TRUE)
+```
+
+Masukkan kode, bukan nama. Tentukan sistem kode secara eksplisit bila menggunakan Kemendagri. Misalnya 94 berarti Papua pada BPS dan Papua Tengah pada Kemendagri. Kolom keluaran `old_province`, `new_province`, dan `successors` selalu memakai kode BPS.
+
+| Induk BPS | Provinsi baru | BPS | Kemendagri | Kab/kota beralih | Sumber |
+|---|---|---|---|---:|---|
+| 94 Papua | Papua Selatan | 95 | 93 | 4 | [UU 14/2022](https://peraturan.bpk.go.id/Details/217796/uu-no-14-tahun-2022) |
+| 94 Papua | Papua Tengah | 96 | 94 | 8 | [UU 15/2022](https://peraturan.bpk.go.id/Details/217798/uu-no-15-tahun-2022) |
+| 94 Papua | Papua Pegunungan | 97 | 95 | 8 | [UU 16/2022](https://peraturan.bpk.go.id/Details/217799/uu-no-16-tahun-2022) |
+| 91 Papua Barat | Papua Barat Daya | 92 | 96 | 6 | [UU 29/2022](https://peraturan.bpk.go.id/Details/232726/uu-no-29-tahun-2022) |
+
+Daftar kabupaten/kota pada tiap UU dipadankan menurut nama dan jenis wilayah dengan kode BPS lama di SIPEDAS. Hasilnya tersimpan dalam `splits2022.csv`. Fungsi mengidentifikasi provinsi induk (`parent`), provinsi baru (`new_province`), serta kabupaten/kota historis yang berpindah (`moved_district`) atau tetap (`retained_district`). Untuk induk, `successors` memuat induk setelah pemekaran dan seluruh anak. `new_province` dibiarkan NA karena tidak ada satu tujuan tunggal. Jangan membagi nilai indikator lama secara otomatis ke seluruh penerus. Status `outside_scope` berarti wilayah tidak diperiksa dalam empat peristiwa ini.
+
+## Memeriksa satuan statistik
+
+```r
+hasil <- bps_check_units(
+  c("PDRB (Ribu Rp)", "Rp/kapita/bulan", "APS (%)", "Kunjungan", "Tidak diketahui"),
+  c("Rp", "Rp/kapita/tahun", "persen", "orang", "Rp")
+)
+hasil[, c("label", "expected", "status")]
+```
+
+Berikan daftar satuan pembanding sesuai metadata publikasi. Satu pembanding dapat dipakai untuk semua label. Untuk data frame, hanya nama kolom yang dibaca. Gunakan pembanding bernama sesuai seluruh nama kolom atau pilih kolom ukuran terlebih dahulu.
+
+| Status | Makna |
+|---|---|
+| ok | Satuan, skala dan penyebut yang tertulis cocok. |
+| scale_mismatch | Skala berbeda, misalnya ribu Rp dan Rp. |
+| basis_mismatch | Penyebut berbeda, misalnya per kapita per bulan dan per kapita per tahun. |
+| unit_mismatch | Satuan dasar berbeda, misalnya persen dan proporsi, atau kg dan ton. |
+| missing | Label kosong. |
+| unknown / unknown_expected | Satuan masukan atau pembanding tidak dikenali. |
+
+Fungsi memeriksa teks satuan langsung atau satu keterangan dalam tanda kurung atau kurung siku. Tersedia rupiah, orang/jiwa, rumah tangga, kunjungan, persen, poin persentase, proporsi, indeks, unit, waktu, berat, panjang, luas, dan liter. Skala mencakup ribu, juta, miliar, dan triliun. Penyebut eksplisit mencakup kapita, rumah tangga, hari, bulan, tahun, km2, dan ha. Jika penyebut hanya tersirat dalam nama indikator, masukkan satuan lengkap secara eksplisit. Fungsi tidak mengonversi angka, menebak satuan dari besar nilai, atau memeriksa tahun dasar harga. Utamakan perbedaan satuan, lalu penyebut, lalu skala. Detail ketiganya tersedia di keluaran.
 
 ## Coba dalam satu menit
 
