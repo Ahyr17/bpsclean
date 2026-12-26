@@ -1,6 +1,6 @@
 Package: bpsclean
 Title: Cleaning and Standardizing Indonesian Official Statistics Tables
-Version: 0.4.0
+Version: 0.5.0
 Authors@R:
     person("Ahyar Mohnezir", "Kiat",
            email = "ahyar.izhhar@gmail.com",
@@ -11,7 +11,8 @@ Description: Provides tools for cleaning and standardizing
     regional names, statistical symbols, data validation,
     regional code conversion and approximate name matching,
     province split identification and statistical unit checks. Retrieves
-    dynamic tables from the BPS Web API with cell-level audit information.
+    indicator catalogs and dynamic tables from the BPS Web API with
+    decoded dimensions and cell-level audit information.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:

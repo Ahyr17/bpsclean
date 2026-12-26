@@ -9,7 +9,17 @@ Daftarkan akses melalui [portal BPS](https://webapi.bps.go.id/developer/). Simpa
 ```r
 library(bpsclean)
 stopifnot(nzchar(trimws(Sys.getenv("BPS_API_KEY"))))
-x <- bps_api_data(var = 145, domain = "0000", th = 100)
+bps_domains("prov")
+bps_variables("0000", page = 1)
+pilihan <- bps_search("kemiskinan")
+pilihan[, c("var_id", "title")]
+bps_periods(182)
+hasil <- bps_download(var = 182, year = 2025)
+head(hasil[, c("vertical", "period", "subperiod", "value", "unit")])
+
+# Jika sudah tahu ID periode BPS
+x <- bps_api_data(var = 70, domain = "0000", th = 123)
+y <- bps_decode(x)
 head(x)
 audit <- attr(x, "audit")
 table(audit$status)
@@ -17,9 +27,13 @@ subset(audit, status != "ok")
 names(attr(x, "metadata"))
 ```
 
-ID contoh mengikuti [panduan Web API BPS](https://webapi.bps.go.id/documentation/). Gunakan ID variabel dan periode yang tersedia untuk domain tujuan. `th` adalah ID periode BPS. Jika `th = NULL`, segmen periode tidak dikirim dan ketersediaan data bergantung pada tabel. Tulis domain empat digit sebagai teks.
+Unduh langsung dengan `bps_download(keyword = "Garis Kemiskinan (Rupiah/Kapita/Bulan) Menurut Daerah", year = 2025)` jika pencarian menghasilkan satu indikator. Jika metadata satuan kosong, `unit` tetap `NA` meski judul memuat satuan. Jika pencarian seperti `bps_search("kemiskinan")` memberi beberapa hasil, pilih `var` dari kolom `var_id`. Tahun harus cocok persis dengan satu label periode. Pencarian membaca semua halaman secara default dengan batas 20 halaman. Persempit kata kunci atau naikkan `max_pages` jika perlu. Daftar domain layanan bisa berbeda dari 38 provinsi di `bps_regions()`.
 
-Hasil selalu memiliki dua kolom. `cell_code` mempertahankan kode sel gabungan sebagai teks, termasuk nol di depan. Kode ini belum diuraikan menjadi dimensi wilayah, periode, dan indikator. Jangan langsung memasukkannya ke `bps_convert_code()`. Kolom `value` bertipe double. Atribut `metadata` menyimpan bagian lain respons selain `datacontent`.
+`bps_decode(x)` menguraikan sel yang tersedia tanpa mengisi kombinasi kosong. Kolom `vertical` bisa berisi kategori selain wilayah. Untuk memeriksa kode yang gagal, gunakan `bps_decode(x, strict = FALSE)`. Dimensi yang tidak dapat dipastikan menjadi NA dan `decode_status` mencatat `unmatched` atau `ambiguous`. Kolom `value_status` mencatat hasil pembacaan angka secara terpisah.
+
+Lihat [panduan Web API BPS](https://webapi.bps.go.id/documentation/). Gunakan ID variabel dan periode yang tersedia untuk domain tujuan. `th` adalah ID periode BPS. Jika `th = NULL`, segmen periode tidak dikirim dan ketersediaan data bergantung pada tabel. Tulis domain empat digit sebagai teks.
+
+Hasil mentah `bps_api_data()` selalu memiliki dua kolom. `cell_code` mempertahankan kode sel gabungan sebagai teks, termasuk nol di depan. Kode ini belum diuraikan menjadi dimensi wilayah, periode, dan indikator. Jangan langsung memasukkannya ke `bps_convert_code()`. Kolom `value` bertipe double. Atribut `metadata` menyimpan bagian lain respons selain `datacontent`.
 
 | Status audit | Arti |
 |---|---|

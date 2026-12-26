@@ -1,16 +1,16 @@
 # Optional, manual integration check. Run from the package root in RStudio.
-# Uses the example IDs published in the BPS Web API guide.
 local({
   if (!nzchar(trimws(Sys.getenv("BPS_API_KEY"))))
     stop("BPS_API_KEY is missing. Set it privately, then restart R.", call. = FALSE)
   if (!file.exists("R/bps_api_data.R"))
     stop("Run from the bpsclean project root.", call. = FALSE)
   devtools::load_all(".", export_all = FALSE, quiet = TRUE)
-  x <- bps_api_data(var = 145, domain = "0000", th = 100)
+  stopifnot(nrow(bps_domains("prov")) > 0L, nrow(bps_search("kemiskinan")) > 0L)
+  x <- bps_download(var = 70, year = 2023)
   audit <- attr(x, "audit")
   metadata <- attr(x, "metadata")
   stopifnot(
-    identical(names(x), c("cell_code", "value")), nrow(x) > 0L,
+    all(x$decode_status == "ok"), all(x$period == "2023"), nrow(x) > 0L,
     is.character(x$cell_code), !anyDuplicated(x$cell_code),
     is.double(x$value), all(is.na(x$value) | is.finite(x$value)),
     identical(audit$cell_code, x$cell_code),

@@ -18,26 +18,16 @@
 #'   the other response fields. Inspect attributes before filtering rows.
 #' @examples
 #' \dontrun{
-#' x <- bps_api_data(var = 145, domain = "0000", th = 100)
+#' x <- bps_api_data(var = 70, domain = "0000", th = 123)
 #' head(x)
 #' table(attr(x, "audit")$status)
 #' }
 #' @export
 bps_api_data <- function(var, domain = "0000", th = NULL) {
-  id <- function(x) {
-    is.null(dim(x)) && length(x) == 1L && (is.character(x) || is.numeric(x)) &&
-      !is.na(x) && grepl("^[0-9]+$", as.character(x))
-  }
-  if (!id(var) || !id(domain) || nchar(domain) != 4L ||
-      (!is.null(th) && !id(th))) {
-    stop("Invalid BPS variable, domain or period ID.", call. = FALSE)
-  }
-  key <- trimws(Sys.getenv("BPS_API_KEY"))
-  if (!nzchar(key)) stop("Set BPS_API_KEY first.", call. = FALSE)
-  path <- paste0("https://webapi.bps.go.id/v1/api/list/model/data",
-                 "/domain/", domain, "/var/", var,
-                 if (!is.null(th)) paste0("/th/", th),
-                 "/key/", utils::URLencode(key, reserved = TRUE))
+  api_ids(domain, var, th)
+  route <- paste0("list/model/data/domain/", domain, "/var/", var,
+                  if (!is.null(th)) paste0("/th/", th))
+  path <- api_url(route)
   payload <- bps_api_request(path)
   bps_api_cells(payload)
 }

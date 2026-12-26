@@ -33,7 +33,7 @@ Numeric strings use a dot for the decimal mark. Mixed locale
 }
 \examples{
 \dontrun{
-x <- bps_api_data(var = 145, domain = "0000", th = 100)
+x <- bps_api_data(var = 70, domain = "0000", th = 123)
 head(x)
 table(attr(x, "audit")$status)
 }

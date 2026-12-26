@@ -1,3 +1,11 @@
+# bpsclean 0.5.0
+
+* Browse domains, variables and periods with `bps_domains()`, `bps_variables()`
+  and `bps_periods()`. Search across catalog pages with `bps_search()`.
+* Decode observed cell codes with `bps_decode()` while preserving audit data.
+* Download by calendar year with `bps_download()`. Multiple matches require
+  an explicit variable ID.
+
 # bpsclean 0.4.0
 
 * Add `bps_api_data()` for BPS dynamic tables with character cell codes,
