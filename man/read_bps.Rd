@@ -35,3 +35,12 @@ Read one Excel table and retain its original header and notes
 f <- system.file("extdata", "example.xlsx", package = "bpsclean")
 read_bps(f)
 }
+\seealso{
+Other table imports:
+\code{\link[=bps_auto]{bps_auto()}},
+\code{\link[=bps_combine]{bps_combine()}},
+\code{\link[=bps_pdf_lines]{bps_pdf_lines()}},
+\code{\link[=read_bps_pdf]{read_bps_pdf()}},
+\code{\link[=read_bps_sheets]{read_bps_sheets()}}
+}
+\concept{table imports}

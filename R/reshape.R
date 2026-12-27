@@ -25,6 +25,7 @@ check_columns <- function(x, cols) {
 #' x <- data.frame(region = c("Batam", "Bintan"), APS_2024 = c(80, 81),
 #'                 APS_2025 = c(82, NA))
 #' bps_long(x)
+#' @family table transformations
 #' @export
 bps_long <- function(x, cols = NULL) {
   if (!is.data.frame(x)) stop("Supply a data frame.")
@@ -77,6 +78,7 @@ bps_long <- function(x, cols = NULL) {
 #' x <- data.frame(total = c(100, 100, 100), food = c(60, 60, NA),
 #'                 drink = c(40, 39, 20))
 #' bps_check_total(x, "total", c("food", "drink"), tolerance = 1)
+#' @family quality checks
 #' @export
 bps_check_total <- function(x, total, details, tolerance = 0, id = character()) {
   if (!is.character(total) || length(total) != 1L ||

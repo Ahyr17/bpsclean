@@ -46,6 +46,7 @@ export_names <- function(nm) {
 #'   bps_export(data.frame(code = "01", value = 15.5), f)
 #'   unlink(f)
 #' }
+#' @family table transformations
 #' @export
 bps_export <- function(x, path) {
   path <- output_path(path, c("xlsx", "sav", "dta"))

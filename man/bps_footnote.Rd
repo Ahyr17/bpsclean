@@ -18,3 +18,10 @@ Separate explicitly labelled footer rows
 \examples{
 bps_footnote(data.frame(a = c("Aceh", "Sumber: BPS"), b = c(2, NA)))
 }
+\seealso{
+Other table structure helpers:
+\code{\link[=bps_detect]{bps_detect()}},
+\code{\link[=bps_header]{bps_header()}},
+\code{\link[=bps_year]{bps_year()}}
+}
+\concept{table structure helpers}

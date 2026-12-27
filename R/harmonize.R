@@ -18,10 +18,10 @@
 #' @return A data frame with grouping columns, historical BPS code, historical
 #'   province name, value and number of components. bps_log(result)$mapping
 #'   links input rows to output rows and records the source geography.
-#' @seealso \code{\link{bps_split}}, \code{\link{bps_regions}}
 #' @examples
 #' d <- data.frame(kode = c("91", "92"), total = c(10, 20))
 #' bps_harmonize(d, "kode", "total", "current38", "sum")
+#' @family regional references
 #' @export
 bps_harmonize <- function(x, code, value, geography, method, by = character(),
                           weight = NULL, from = c("bps", "kemendagri")) {

@@ -59,3 +59,9 @@ a <- data.frame(region = "01", year = 2024, value = 81)
 b <- data.frame(region = "01", year = 2024, value = 9)
 bps_panel(list(APS = a, RLS = b))
 }
+\seealso{
+Other table transformations:
+\code{\link[=bps_export]{bps_export()}},
+\code{\link[=bps_long]{bps_long()}}
+}
+\concept{table transformations}

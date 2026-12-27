@@ -34,9 +34,19 @@ Select one table on one page. Exclude notes and page numbers.
   merged cells can cause incorrect alignment. No OCR is performed.
 }
 \examples{
-\dontrun{
-x <- read_bps_pdf("publication.pdf", page = 5, start = 7, end = 12, header = 5)
-bps_log(x)$breaks
-bps_clean(x)
+if (requireNamespace("pdftools", quietly = TRUE)) {
+  path <- system.file("extdata", "example.pdf", package = "bpsclean")
+  x <- read_bps_pdf(path, page = 2, start = 2, end = 3, header = 1)
+  bps_log(x)$breaks
+  bps_clean(x)
 }
 }
+\seealso{
+Other table imports:
+\code{\link[=bps_auto]{bps_auto()}},
+\code{\link[=bps_combine]{bps_combine()}},
+\code{\link[=bps_pdf_lines]{bps_pdf_lines()}},
+\code{\link[=read_bps]{read_bps()}},
+\code{\link[=read_bps_sheets]{read_bps_sheets()}}
+}
+\concept{table imports}

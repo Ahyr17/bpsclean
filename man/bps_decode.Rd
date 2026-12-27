@@ -22,5 +22,17 @@ One row per original cell, in input order. IDs are text.
 Decode the five dimensions of BPS dynamic table cells
 }
 \examples{
-\dontrun{bps_decode(bps_api_data(70, th = 123))}
+\dontrun{
+periods <- bps_periods(39, domain = "2100")
+th <- periods$th_id[periods$period == "2024"]
+x <- bps_api_data(39, domain = "2100", th = th)
+head(bps_decode(x))
 }
+}
+\seealso{
+Other BPS data requests:
+\code{\link[=bps_api_data]{bps_api_data()}},
+\code{\link[=bps_download]{bps_download()}},
+\code{\link[=bps_download_many]{bps_download_many()}}
+}
+\concept{BPS data requests}

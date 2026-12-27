@@ -33,3 +33,11 @@ x <- data.frame(total = c(100, 100, 100), food = c(60, 60, NA),
                 drink = c(40, 39, 20))
 bps_check_total(x, "total", c("food", "drink"), tolerance = 1)
 }
+\seealso{
+Other quality checks:
+\code{\link[=bps_check_units]{bps_check_units()}},
+\code{\link[=bps_outliers]{bps_outliers()}},
+\code{\link[=bps_report]{bps_report()}},
+\code{\link[=bps_validate]{bps_validate()}}
+}
+\concept{quality checks}

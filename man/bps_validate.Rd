@@ -22,3 +22,11 @@ Check a table for problems requiring review
 \examples{
 bps_validate(bps_clean(data.frame(value = c("1.234", "2"))))
 }
+\seealso{
+Other quality checks:
+\code{\link[=bps_check_total]{bps_check_total()}},
+\code{\link[=bps_check_units]{bps_check_units()}},
+\code{\link[=bps_outliers]{bps_outliers()}},
+\code{\link[=bps_report]{bps_report()}}
+}
+\concept{quality checks}

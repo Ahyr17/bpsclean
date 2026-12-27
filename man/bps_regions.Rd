@@ -25,3 +25,11 @@ Regional reference for BPS and Kemendagri identifiers
 \examples{
 subset(bps_regions(), province == "21")
 }
+\seealso{
+Other regional references:
+\code{\link[=bps_convert_code]{bps_convert_code()}},
+\code{\link[=bps_harmonize]{bps_harmonize()}},
+\code{\link[=bps_match_region]{bps_match_region()}},
+\code{\link[=bps_split]{bps_split()}}
+}
+\concept{regional references}

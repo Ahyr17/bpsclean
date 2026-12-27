@@ -18,14 +18,14 @@
 #' @return A cleaned data frame. Inspect bps_log(result)$issues before
 #'   editing or filtering. Parsing issues use source positions, while
 #'   duplicate and missing key checks use output positions.
-#' @seealso \code{\link{bps_summary}}, \code{\link{bps_validate}},
-#'   \code{\link{read_bps}}, \code{\link{read_bps_pdf}}
+#' @seealso \code{\link{bps_summary}}, \code{\link{bps_validate}}
 #' @examples
 #' f <- system.file("extdata", "example.xlsx", package = "bpsclean")
 #' x <- bps_auto(f, key = "Kabupaten/Kota")
 #' bps_summary(x)
 #' bps_log(x)$issues
 #' bps_auto(data.frame(Kode = "01", Nilai = "1.234,50"))
+#' @family table imports
 #' @export
 bps_auto <- function(x, ..., decimal = c("auto", ",", "."), numeric_cols = NULL,
                      region_cols = NULL, markers = symbols_bps, key = NULL,

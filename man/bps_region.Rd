@@ -18,3 +18,12 @@ Normalize Indonesian region prefixes without guessing region types
 \examples{
 bps_region(c("Kab. Karimun", "KOTA  BATAM", "Bintan"))
 }
+\seealso{
+Other cleaning helpers:
+\code{\link[=bps_clean]{bps_clean()}},
+\code{\link[=bps_log]{bps_log()}},
+\code{\link[=bps_missing]{bps_missing()}},
+\code{\link[=bps_number]{bps_number()}},
+\code{\link[=bps_summary]{bps_summary()}}
+}
+\concept{cleaning helpers}

@@ -23,8 +23,18 @@ Checks the first 1024 bytes for a PDF signature before parsing.
   separate errors. The signature alone does not establish validity.
 }
 \examples{
-\dontrun{
-lines <- bps_pdf_lines("publication.pdf", page = 5)
-cat(sprintf("\%3s | \%s\n", names(lines), lines), sep = "")
+if (requireNamespace("pdftools", quietly = TRUE)) {
+  path <- system.file("extdata", "example.pdf", package = "bpsclean")
+  lines <- bps_pdf_lines(path, page = 2)
+  cat(sprintf("\%3s | \%s\n", names(lines), lines), sep = "")
 }
 }
+\seealso{
+Other table imports:
+\code{\link[=bps_auto]{bps_auto()}},
+\code{\link[=bps_combine]{bps_combine()}},
+\code{\link[=read_bps]{read_bps()}},
+\code{\link[=read_bps_pdf]{read_bps_pdf()}},
+\code{\link[=read_bps_sheets]{read_bps_sheets()}}
+}
+\concept{table imports}

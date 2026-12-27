@@ -7,15 +7,28 @@
 bps_log(x)
 }
 \arguments{
-\item{x}{An imported, cleaned or combined table.}
+\item{x}{A table returned by a function that records a log.}
 }
 \value{
-A list including the original body, notes and changes where
-  available. Combined tables store a named list under files.
+The \code{bps} attribute, or \code{NULL} if absent. Fields depend
+  on the operation. Cleaning records \code{original} and \code{changes},
+  combined tables record \code{files}, and panels record \code{cells}.
+  For API responses use \code{attr(x, "audit")} instead.
 }
 \description{
-Retrieve import metadata and cleaning decisions
+Inspect the log before sorting or filtering. Row positions refer to the
+table at the time of processing. Use \code{saveRDS()} to keep the log
+with the data. The original observations may contain sensitive information.
 }
 \examples{
 bps_log(bps_clean(data.frame(value = c("1", "-"))))$changes
 }
+\seealso{
+Other cleaning helpers:
+\code{\link[=bps_clean]{bps_clean()}},
+\code{\link[=bps_missing]{bps_missing()}},
+\code{\link[=bps_number]{bps_number()}},
+\code{\link[=bps_region]{bps_region()}},
+\code{\link[=bps_summary]{bps_summary()}}
+}
+\concept{cleaning helpers}

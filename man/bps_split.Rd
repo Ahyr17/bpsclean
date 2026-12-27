@@ -30,3 +30,11 @@ Identify the effects of the 2022 Papua province splits
 bps_split(c("94", "95", "92", "21"))
 bps_split(c("9401", "9107", "9171"), historical = TRUE)
 }
+\seealso{
+Other regional references:
+\code{\link[=bps_convert_code]{bps_convert_code()}},
+\code{\link[=bps_harmonize]{bps_harmonize()}},
+\code{\link[=bps_match_region]{bps_match_region()}},
+\code{\link[=bps_regions]{bps_regions()}}
+}
+\concept{regional references}

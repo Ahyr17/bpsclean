@@ -18,10 +18,11 @@
 #'   whose value_status is not ok.
 #' @examples
 #' \dontrun{
-#' batch <- bps_download_many(c(70, 182), 2022:2023, on_error = "warn")
+#' batch <- bps_download_many(c(39, 181), 2023:2024, domain = "2100", on_error = "warn")
 #' batch$report
 #' head(batch$data)
 #' }
+#' @family BPS data requests
 #' @export
 bps_download_many <- function(vars, years, domain = "0000", max_pages = 20L,
                               on_error = c("stop", "warn")) {

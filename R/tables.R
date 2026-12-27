@@ -18,6 +18,7 @@ note_rows <- function(x) {
 #' @return A list of data and notes, split at the first source or note label.
 #' @examples
 #' bps_footnote(data.frame(a = c("Aceh", "Sumber: BPS"), b = c(2, NA)))
+#' @family table structure helpers
 #' @export
 bps_footnote <- function(x) {
   x <- grid(x)
@@ -34,6 +35,7 @@ bps_footnote <- function(x) {
 #' @return Named integer vector with start and end positions.
 #' @examples
 #' bps_detect(rbind(c("Region", "2024"), c("Aceh", "15")))
+#' @family table structure helpers
 #' @export
 bps_detect <- function(x, start = NULL, end = NULL) {
   x <- grid(x)
@@ -76,6 +78,7 @@ bps_detect <- function(x, start = NULL, end = NULL) {
 #' @return Unique character names. Blank columns receive positional names.
 #' @examples
 #' bps_header(rbind(c("Region", "Population", NA), c(NA, "2024", "2025")))
+#' @family table structure helpers
 #' @export
 bps_header <- function(x, sep = "_", fill = TRUE) {
   x <- grid(x)
@@ -105,6 +108,7 @@ bps_header <- function(x, sep = "_", fill = TRUE) {
 #' @examples
 #' f <- system.file("extdata", "example.xlsx", package = "bpsclean")
 #' read_bps(f)
+#' @family table imports
 #' @export
 read_bps <- function(path, sheet = 1, start = NULL, end = NULL,
                      header = NULL, range = NULL) {

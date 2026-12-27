@@ -18,7 +18,10 @@ One row per label. Status is ok, scale_mismatch, basis_mismatch,
   unit_mismatch, unknown, unknown_expected or missing. Unit takes precedence
   over denominator and then scale. Only explicit unit text is compared.
   A blank basis means the unit text has no denominator. No observations
-  are modified. See README for vocabulary and limitations.
+  are modified. Recognized labels include rupiah, people (jiwa),
+  percentages (persen), years (tahun) and metric units such as kg.
+  The words ribu and juta specify scales of a thousand and a million.
+  A denominator such as per kapita changes the basis.
 }
 \description{
 Compare statistical unit metadata without rescaling observations
@@ -27,3 +30,11 @@ Compare statistical unit metadata without rescaling observations
 bps_check_units(c("PDRB (Ribu Rp)", "Rp", "Juta Rupiah"), "Rp")
 bps_check_units(c("jiwa/km2", "orang", "kg"), "jiwa")
 }
+\seealso{
+Other quality checks:
+\code{\link[=bps_check_total]{bps_check_total()}},
+\code{\link[=bps_outliers]{bps_outliers()}},
+\code{\link[=bps_report]{bps_report()}},
+\code{\link[=bps_validate]{bps_validate()}}
+}
+\concept{quality checks}

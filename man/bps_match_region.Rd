@@ -38,3 +38,11 @@ Suggest matches for Indonesian province and district names
 bps_match_region(c("Kab. Karimun", "Batm", "Tanjungpinang"), province = "21")
 bps_match_region(c("Bogor", "Kota Bogor"))
 }
+\seealso{
+Other regional references:
+\code{\link[=bps_convert_code]{bps_convert_code()}},
+\code{\link[=bps_harmonize]{bps_harmonize()}},
+\code{\link[=bps_regions]{bps_regions()}},
+\code{\link[=bps_split]{bps_split()}}
+}
+\concept{regional references}

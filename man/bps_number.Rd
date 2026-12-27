@@ -34,3 +34,12 @@ Parse numbers with explicit or inferred decimal separators
 bps_number(c("1.234,56", "2.500", "-"))
 bps_number("0.329", decimal = ".")
 }
+\seealso{
+Other cleaning helpers:
+\code{\link[=bps_clean]{bps_clean()}},
+\code{\link[=bps_log]{bps_log()}},
+\code{\link[=bps_missing]{bps_missing()}},
+\code{\link[=bps_region]{bps_region()}},
+\code{\link[=bps_summary]{bps_summary()}}
+}
+\concept{cleaning helpers}

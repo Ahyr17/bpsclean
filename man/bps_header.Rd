@@ -22,3 +22,10 @@ Flatten stacked headers into unique names
 \examples{
 bps_header(rbind(c("Region", "Population", NA), c(NA, "2024", "2025")))
 }
+\seealso{
+Other table structure helpers:
+\code{\link[=bps_detect]{bps_detect()}},
+\code{\link[=bps_footnote]{bps_footnote()}},
+\code{\link[=bps_year]{bps_year()}}
+}
+\concept{table structure helpers}

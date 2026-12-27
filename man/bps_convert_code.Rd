@@ -28,3 +28,11 @@ Convert regional codes without guessing ambiguous mappings
 bps_convert_code(c("2101", "2102", "2171"))
 bps_convert_code(c("21.02", "21.01"), from = "kemendagri")
 }
+\seealso{
+Other regional references:
+\code{\link[=bps_harmonize]{bps_harmonize()}},
+\code{\link[=bps_match_region]{bps_match_region()}},
+\code{\link[=bps_regions]{bps_regions()}},
+\code{\link[=bps_split]{bps_split()}}
+}
+\concept{regional references}

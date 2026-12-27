@@ -1,20 +1,17 @@
 Package: bpsclean
-Title: Cleaning and Standardizing Indonesian Official Statistics Tables
+Title: Import, Clean and Validate Indonesian Statistical Tables
 Version: 0.13.0
 Authors@R:
     person("Ahyar Mohnezir", "Kiat",
            email = "ahyar.izhhar@gmail.com",
            role = c("aut", "cre"))
-Description: Provides tools for cleaning and standardizing
-    statistical tables published by Statistics Indonesia (BPS).
-    Reads aligned text tables in PDF files. Supports Indonesian numeric formats, hierarchical headers,
-    multi-indicator panels, regional names, statistical symbols, data validation,
-    regional code conversion and approximate name matching,
-    province harmonization, statistical unit checks, outlier detection,
-    quality reports and export to Excel, SPSS and Stata. Retrieves
-    indicator catalogs and dynamic tables for multiple years and
-    indicators from the BPS Web API with
-    decoded dimensions and cell-level audit information.
+Description: Import statistical tables from Excel workbooks, text-based
+    PDF files and the Web API of Statistics Indonesia (BPS). Parse
+    Indonesian number formats, preserve statistical markers in an audit
+    log and check keys, units, totals and outliers. Match regional names
+    and codes, aggregate selected provinces to historical boundaries
+    and combine indicators by region and year. Write offline quality
+    reports and export tables to Excel, SPSS and Stata.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:

@@ -45,3 +45,11 @@ Flag statistical outliers and values outside a specified range
 d <- data.frame(rate = c(7, 8, 9, 10, 80, NA))
 subset(bps_outliers(d, "rate", limits = c(0, 100)), flag)
 }
+\seealso{
+Other quality checks:
+\code{\link[=bps_check_total]{bps_check_total()}},
+\code{\link[=bps_check_units]{bps_check_units()}},
+\code{\link[=bps_report]{bps_report()}},
+\code{\link[=bps_validate]{bps_validate()}}
+}
+\concept{quality checks}

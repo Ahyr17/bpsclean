@@ -47,3 +47,11 @@ f <- tempfile(fileext = ".html")
 bps_report(d, f, key = "region")
 unlink(f)
 }
+\seealso{
+Other quality checks:
+\code{\link[=bps_check_total]{bps_check_total()}},
+\code{\link[=bps_check_units]{bps_check_units()}},
+\code{\link[=bps_outliers]{bps_outliers()}},
+\code{\link[=bps_validate]{bps_validate()}}
+}
+\concept{quality checks}

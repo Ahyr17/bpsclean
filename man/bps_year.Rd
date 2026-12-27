@@ -18,3 +18,10 @@ Extract one year from a label
 \examples{
 bps_year(c("Maret 2025**", "2020-2025"))
 }
+\seealso{
+Other table structure helpers:
+\code{\link[=bps_detect]{bps_detect()}},
+\code{\link[=bps_footnote]{bps_footnote()}},
+\code{\link[=bps_header]{bps_header()}}
+}
+\concept{table structure helpers}

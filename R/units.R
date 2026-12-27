@@ -59,10 +59,14 @@ unit_label <- function(s) {
 #'   unit_mismatch, unknown, unknown_expected or missing. Unit takes precedence
 #'   over denominator and then scale. Only explicit unit text is compared.
 #'   A blank basis means the unit text has no denominator. No observations
-#'   are modified. See README for vocabulary and limitations.
+#'   are modified. Recognized labels include rupiah, people (jiwa),
+#'   percentages (persen), years (tahun) and metric units such as kg.
+#'   The words ribu and juta specify scales of a thousand and a million.
+#'   A denominator such as per kapita changes the basis.
 #' @examples
 #' bps_check_units(c("PDRB (Ribu Rp)", "Rp", "Juta Rupiah"), "Rp")
 #' bps_check_units(c("jiwa/km2", "orang", "kg"), "jiwa")
+#' @family quality checks
 #' @export
 bps_check_units <- function(x, expected) {
   if (is.data.frame(x)) x <- names(x)

@@ -9,7 +9,8 @@ bps_periods(var, domain = "0000", page = NULL, max_pages = 20L)
 \arguments{
 \item{var}{Variable ID from bps_variables or bps_search.}
 
-\item{domain}{Four-digit BPS service domain, as text.}
+\item{domain}{Four-digit BPS service domain, as text. Variable IDs are
+specific to a domain. Set BPS_API_KEY before making a request.}
 
 \item{page}{Positive page number, or NULL to fetch all pages.}
 
@@ -24,5 +25,12 @@ A data frame with th_id, period, var_id and title as text.
 List periods for a BPS variable
 }
 \examples{
-\dontrun{bps_periods(70)}
+\dontrun{bps_periods(39, domain = "2100")}
 }
+\seealso{
+Other BPS catalog queries:
+\code{\link[=bps_domains]{bps_domains()}},
+\code{\link[=bps_search]{bps_search()}},
+\code{\link[=bps_variables]{bps_variables()}}
+}
+\concept{BPS catalog queries}

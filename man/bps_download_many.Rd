@@ -17,7 +17,8 @@ bps_download_many(
 
 \item{years}{Distinct four-digit years, as numbers or text.}
 
-\item{domain}{Four-digit BPS service domain, as text.}
+\item{domain}{Four-digit BPS service domain, as text. Variable IDs are
+specific to a domain. Set BPS_API_KEY before making a request.}
 
 \item{max_pages}{Safety limit for all-page requests. Exceeding this
 limit stops without returning partial results.}
@@ -45,8 +46,15 @@ Requires BPS_API_KEY. Requests run sequentially in variable
 }
 \examples{
 \dontrun{
-batch <- bps_download_many(c(70, 182), 2022:2023, on_error = "warn")
+batch <- bps_download_many(c(39, 181), 2023:2024, domain = "2100", on_error = "warn")
 batch$report
 head(batch$data)
 }
 }
+\seealso{
+Other BPS data requests:
+\code{\link[=bps_api_data]{bps_api_data()}},
+\code{\link[=bps_decode]{bps_decode()}},
+\code{\link[=bps_download]{bps_download()}}
+}
+\concept{BPS data requests}

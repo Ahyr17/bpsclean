@@ -7,10 +7,12 @@
 #'   separate errors. The signature alone does not establish validity.
 #' @return A character vector named by line number. Spaces are retained.
 #' @examples
-#' \dontrun{
-#' lines <- bps_pdf_lines("publication.pdf", page = 5)
-#' cat(sprintf("%3s | %s\n", names(lines), lines), sep = "")
+#' if (requireNamespace("pdftools", quietly = TRUE)) {
+#'   path <- system.file("extdata", "example.pdf", package = "bpsclean")
+#'   lines <- bps_pdf_lines(path, page = 2)
+#'   cat(sprintf("%3s | %s\n", names(lines), lines), sep = "")
 #' }
+#' @family table imports
 #' @export
 bps_pdf_lines <- function(path, page = 1L) {
   if (!is.character(path) || length(path) != 1L || is.na(path) ||
@@ -119,11 +121,13 @@ pdf_table <- function(lines, path, page, start, end, header, breaks) {
 #' @return A character data frame with empty cells as NA. Use bps_log
 #'   for line numbers and column breaks, then bps_clean for conversion.
 #' @examples
-#' \dontrun{
-#' x <- read_bps_pdf("publication.pdf", page = 5, start = 7, end = 12, header = 5)
-#' bps_log(x)$breaks
-#' bps_clean(x)
+#' if (requireNamespace("pdftools", quietly = TRUE)) {
+#'   path <- system.file("extdata", "example.pdf", package = "bpsclean")
+#'   x <- read_bps_pdf(path, page = 2, start = 2, end = 3, header = 1)
+#'   bps_log(x)$breaks
+#'   bps_clean(x)
 #' }
+#' @family table imports
 #' @export
 read_bps_pdf <- function(path, page = 1L, start, end, header = NULL, breaks = NULL) {
   if (missing(start) || missing(end)) stop("Select start and end using bps_pdf_lines().")

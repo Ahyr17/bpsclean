@@ -17,7 +17,8 @@ bps_download(
 
 \item{year}{Four-digit calendar year matched exactly to the period label.}
 
-\item{domain}{Four-digit BPS service domain, as text.}
+\item{domain}{Four-digit BPS service domain, as text. Variable IDs are
+specific to a domain. Set BPS_API_KEY before making a request.}
 
 \item{var}{Explicit variable ID instead of keyword.}
 
@@ -33,7 +34,15 @@ Download a uniquely identified BPS indicator for one calendar year
 }
 \examples{
 \dontrun{
-choices <- bps_search("kemiskinan")
-bps_download(var = 70, year = 2023)
+choices <- bps_search("penduduk miskin", domain = "2100")
+x <- bps_download(var = 39, year = 2024, domain = "2100")
+unique(x[c("variable", "unit", "subperiod")])
 }
 }
+\seealso{
+Other BPS data requests:
+\code{\link[=bps_api_data]{bps_api_data()}},
+\code{\link[=bps_decode]{bps_decode()}},
+\code{\link[=bps_download_many]{bps_download_many()}}
+}
+\concept{BPS data requests}

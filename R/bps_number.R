@@ -8,6 +8,7 @@ symbols_bps <- c("", "-", "...", "..", "NA", "N/A", "\u2013", "\u2014")
 #' @return The vector with matching entries set to NA.
 #' @examples
 #' bps_missing(c("-", "0", "..."))
+#' @family cleaning helpers
 #' @export
 bps_missing <- function(x, markers = symbols_bps) {
   if (is.factor(x)) x <- as.character(x)
@@ -72,6 +73,7 @@ parse_bps <- function(x, decimal, markers) {
 #' @examples
 #' bps_number(c("1.234,56", "2.500", "-"))
 #' bps_number("0.329", decimal = ".")
+#' @family cleaning helpers
 #' @export
 bps_number <- function(x, decimal = c(",", ".", "auto"),
                        markers = symbols_bps, strict = FALSE) {
@@ -92,6 +94,7 @@ bps_number <- function(x, decimal = c(",", ".", "auto"),
 #' @return Character vector with standardized prefixes and spaces.
 #' @examples
 #' bps_region(c("Kab. Karimun", "KOTA  BATAM", "Bintan"))
+#' @family cleaning helpers
 #' @export
 bps_region <- function(x) {
   x <- trimws(gsub("[[:space:]\u00a0]+", " ", as.character(x)))
@@ -107,6 +110,7 @@ bps_region <- function(x) {
 #' @return Integer years, or NA for missing, absent or multiple years.
 #' @examples
 #' bps_year(c("Maret 2025**", "2020-2025"))
+#' @family table structure helpers
 #' @export
 bps_year <- function(x) {
   x <- as.character(x)

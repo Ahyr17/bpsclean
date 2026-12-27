@@ -21,3 +21,10 @@ Detect the body of a single statistical table
 \examples{
 bps_detect(rbind(c("Region", "2024"), c("Aceh", "15")))
 }
+\seealso{
+Other table structure helpers:
+\code{\link[=bps_footnote]{bps_footnote()}},
+\code{\link[=bps_header]{bps_header()}},
+\code{\link[=bps_year]{bps_year()}}
+}
+\concept{table structure helpers}

@@ -14,6 +14,7 @@
 #' @examples
 #' bps_split(c("94", "95", "92", "21"))
 #' bps_split(c("9401", "9107", "9171"), historical = TRUE)
+#' @family regional references
 #' @export
 bps_split <- function(x, from = c("bps", "kemendagri"), historical = FALSE) {
   ref <- bps_regions(historical)

@@ -39,7 +39,13 @@ decode_indices <- function(codes, dictionaries) {
 #'   The five keys are matched in the order vervar, var, turvar, tahun,
 #'   turtahun. No absent cells are filled. Both audit and metadata survive.
 #' @examples
-#' \dontrun{bps_decode(bps_api_data(70, th = 123))}
+#' \dontrun{
+#' periods <- bps_periods(39, domain = "2100")
+#' th <- periods$th_id[periods$period == "2024"]
+#' x <- bps_api_data(39, domain = "2100", th = th)
+#' head(bps_decode(x))
+#' }
+#' @family BPS data requests
 #' @export
 bps_decode <- function(x, strict = TRUE) {
   if (!is.logical(strict) || length(strict) != 1L || is.na(strict))
@@ -92,9 +98,11 @@ bps_decode <- function(x, strict = TRUE) {
 #'   in the domain column. No automatic choice among multiple hits.
 #' @examples
 #' \dontrun{
-#' choices <- bps_search("kemiskinan")
-#' bps_download(var = 70, year = 2023)
+#' choices <- bps_search("penduduk miskin", domain = "2100")
+#' x <- bps_download(var = 39, year = 2024, domain = "2100")
+#' unique(x[c("variable", "unit", "subperiod")])
 #' }
+#' @family BPS data requests
 #' @export
 bps_download <- function(keyword = NULL, year, domain = "0000", var = NULL,
                          max_pages = 20L) {

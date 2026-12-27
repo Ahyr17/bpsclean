@@ -9,7 +9,8 @@ bps_search(keyword, domain = "0000", page = NULL, max_pages = 20L)
 \arguments{
 \item{keyword}{Nonempty search text passed to the BPS catalog.}
 
-\item{domain}{Four-digit BPS service domain, as text.}
+\item{domain}{Four-digit BPS service domain, as text. Variable IDs are
+specific to a domain. Set BPS_API_KEY before making a request.}
 
 \item{page}{Positive page number, or NULL to fetch all pages.}
 
@@ -25,3 +26,10 @@ Search dynamic BPS indicators by keyword
 \examples{
 \dontrun{bps_search("kemiskinan")}
 }
+\seealso{
+Other BPS catalog queries:
+\code{\link[=bps_domains]{bps_domains()}},
+\code{\link[=bps_periods]{bps_periods()}},
+\code{\link[=bps_variables]{bps_variables()}}
+}
+\concept{BPS catalog queries}

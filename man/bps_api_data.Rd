@@ -35,11 +35,19 @@ Numeric strings use a dot for the decimal mark. Mixed locale
 }
 \examples{
 \dontrun{
-x <- bps_api_data(var = 70, domain = "0000", th = 123)
+periods <- bps_periods(39, domain = "2100")
+th <- periods$th_id[periods$period == "2024"]
+x <- bps_api_data(39, domain = "2100", th = th)
 head(x)
 table(attr(x, "audit")$status)
 }
 }
 \seealso{
 \url{https://webapi.bps.go.id/documentation/}
+
+Other BPS data requests:
+\code{\link[=bps_decode]{bps_decode()}},
+\code{\link[=bps_download]{bps_download()}},
+\code{\link[=bps_download_many]{bps_download_many()}}
 }
+\concept{BPS data requests}

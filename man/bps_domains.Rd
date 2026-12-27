@@ -23,3 +23,10 @@ Requires BPS_API_KEY. See the BPS Web API documentation at
 \examples{
 \dontrun{bps_domains("prov")}
 }
+\seealso{
+Other BPS catalog queries:
+\code{\link[=bps_periods]{bps_periods()}},
+\code{\link[=bps_search]{bps_search()}},
+\code{\link[=bps_variables]{bps_variables()}}
+}
+\concept{BPS catalog queries}

@@ -1,14 +1,18 @@
 #' Summarize cleaning decisions by column
 #'
-#' @param x The unchanged output of bps_clean or bps_combine.
-#' @return One row per column. Numbers counts logged number actions, including
-#'   numeric cells in mixed Excel columns. Markers counts symbols replaced
-#'   with NA. Missing includes pre-existing NA values. Percentages use the
-#'   row count of each column. Review counts flagged cells in retained columns.
+#' Run this before filtering, sorting or renaming columns. For a raw table,
+#' first call \code{\link{bps_clean}} to create the cleaning log.
+#' @param x An unchanged result from bps_clean, bps_auto or bps_combine.
+#' @return One row per column. \code{numbers} counts logged conversions,
+#'   including numeric cells in mixed Excel columns. \code{markers} counts
+#'   symbols replaced with NA. \code{missing} includes pre-existing NA values.
+#'   \code{missing_pct} uses all rows as the denominator. \code{review}
+#'   counts flagged cells in columns retained for inspection.
 #'   Use bps_validate separately to check keys and duplicate rows.
 #' @examples
 #' d <- bps_clean(data.frame(PDRB = c("38767", "62922", "...")))
 #' bps_summary(d)
+#' @family cleaning helpers
 #' @export
 bps_summary <- function(x) {
   m <- bps_log(x)
@@ -52,6 +56,7 @@ bps_summary <- function(x) {
 #' f <- system.file("extdata", "example.xlsx", package = "bpsclean")
 #' tabs <- read_bps_sheets(f, clean = TRUE)
 #' lapply(tabs, bps_summary)
+#' @family table imports
 #' @export
 read_bps_sheets <- function(path, sheets = NULL, clean = FALSE, clean_args = list(),
                             on_error = c("stop", "warn"), start = NULL, end = NULL,

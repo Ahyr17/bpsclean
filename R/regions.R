@@ -9,6 +9,7 @@
 #'   and Ministry of Agriculture SIPEDAS. See README for coverage and limitations.
 #' @examples
 #' subset(bps_regions(), province == "21")
+#' @family regional references
 #' @export
 bps_regions <- function(historical = FALSE) {
   if (!is.logical(historical) || length(historical) != 1L || is.na(historical))
@@ -56,6 +57,7 @@ check_ref <- function(ref) {
 #' @examples
 #' bps_convert_code(c("2101", "2102", "2171"))
 #' bps_convert_code(c("21.02", "21.01"), from = "kemendagri")
+#' @family regional references
 #' @export
 bps_convert_code <- function(x, from = c("bps", "kemendagri"), ref = bps_regions()) {
   from <- match.arg(from)
@@ -104,6 +106,7 @@ region_key <- function(x) {
 #' @examples
 #' bps_match_region(c("Kab. Karimun", "Batm", "Tanjungpinang"), province = "21")
 #' bps_match_region(c("Bogor", "Kota Bogor"))
+#' @family regional references
 #' @export
 bps_match_region <- function(x, province = NULL, level = c("district", "province"),
                              max_distance = 2L, ref = bps_regions()) {

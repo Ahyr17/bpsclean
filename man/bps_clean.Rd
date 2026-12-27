@@ -29,9 +29,21 @@ A data frame. Ambiguous or mixed columns retain their original
   values. Inspect bps_validate and bps_log before analysis.
 }
 \description{
-Clean a statistical table conservatively
+Use \code{decimal = ","} when a source uses Indonesian notation.
+With automatic detection a value such as \code{"1.234"} can represent
+two different numbers. Inspect \code{\link{bps_validate}} and repeat
+the conversion on the original table after checking the source.
 }
 \examples{
 d <- data.frame(Wilayah = "Kab. Karimun", Nilai = "1.234,50")
 bps_clean(d)
 }
+\seealso{
+Other cleaning helpers:
+\code{\link[=bps_log]{bps_log()}},
+\code{\link[=bps_missing]{bps_missing()}},
+\code{\link[=bps_number]{bps_number()}},
+\code{\link[=bps_region]{bps_region()}},
+\code{\link[=bps_summary]{bps_summary()}}
+}
+\concept{cleaning helpers}

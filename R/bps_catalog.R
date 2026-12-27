@@ -91,6 +91,7 @@ api_catalog <- function(route, fields, page = 1L, keyword = NULL, max_pages = 20
 #'   \url{https://webapi.bps.go.id/documentation/}.
 #' @examples
 #' \dontrun{bps_domains("prov")}
+#' @family BPS catalog queries
 #' @export
 bps_domains <- function(type = c("all", "prov", "kab")) {
   d <- api_catalog(paste0("domain/type/", match.arg(type)),
@@ -105,7 +106,8 @@ variable_fields <- c(var_id = "var_id", title = "title", subject = "sub_name",
 
 #' Browse the dynamic variable catalog
 #'
-#' @param domain Four-digit BPS service domain, as text.
+#' @param domain Four-digit BPS service domain, as text. Variable IDs are
+#'   specific to a domain. Set BPS_API_KEY before making a request.
 #' @param page Positive page number, or NULL to fetch all pages.
 #' @param max_pages Safety limit for all-page requests. Exceeding this
 #'   limit stops without returning partial results.
@@ -113,6 +115,7 @@ variable_fields <- c(var_id = "var_id", title = "title", subject = "sub_name",
 #'   dimension IDs. The pages attribute gives the server page count.
 #' @examples
 #' \dontrun{bps_variables("0000", page = 1)}
+#' @family BPS catalog queries
 #' @export
 bps_variables <- function(domain = "0000", page = 1L, max_pages = 20L) {
   api_ids(domain)
@@ -127,6 +130,7 @@ bps_variables <- function(domain = "0000", page = 1L, max_pages = 20L) {
 #' @return The same columns as bps_variables. Empty searches return zero rows.
 #' @examples
 #' \dontrun{bps_search("kemiskinan")}
+#' @family BPS catalog queries
 #' @export
 bps_search <- function(keyword, domain = "0000", page = NULL, max_pages = 20L) {
   api_ids(domain)
@@ -142,7 +146,8 @@ bps_search <- function(keyword, domain = "0000", page = NULL, max_pages = 20L) {
 #' @return A data frame with th_id, period, var_id and title as text.
 #'   Use th_id for bps_api_data and period for calendar-year selection.
 #' @examples
-#' \dontrun{bps_periods(70)}
+#' \dontrun{bps_periods(39, domain = "2100")}
+#' @family BPS catalog queries
 #' @export
 bps_periods <- function(var, domain = "0000", page = NULL, max_pages = 20L) {
   api_ids(domain, var)

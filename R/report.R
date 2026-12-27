@@ -33,6 +33,7 @@ html_escape <- function(x) {
 #' f <- tempfile(fileext = ".html")
 #' bps_report(d, f, key = "region")
 #' unlink(f)
+#' @family quality checks
 #' @export
 bps_report <- function(x, path, key = bps_log(x)$key, cols = NULL, by = character(),
                        method = c("iqr", "mad"), title = "Kualitas data",

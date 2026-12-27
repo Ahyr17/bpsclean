@@ -38,3 +38,9 @@ if (requireNamespace("writexl", quietly = TRUE)) {
   unlink(f)
 }
 }
+\seealso{
+Other table transformations:
+\code{\link[=bps_long]{bps_long()}},
+\code{\link[=bps_panel]{bps_panel()}}
+}
+\concept{table transformations}

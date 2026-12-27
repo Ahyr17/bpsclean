@@ -61,6 +61,13 @@ bps_log(x)$issues
 bps_auto(data.frame(Kode = "01", Nilai = "1.234,50"))
 }
 \seealso{
-\code{\link{bps_summary}}, \code{\link{bps_validate}},
-  \code{\link{read_bps}}, \code{\link{read_bps_pdf}}
+\code{\link{bps_summary}}, \code{\link{bps_validate}}
+
+Other table imports:
+\code{\link[=bps_combine]{bps_combine()}},
+\code{\link[=bps_pdf_lines]{bps_pdf_lines()}},
+\code{\link[=read_bps]{read_bps()}},
+\code{\link[=read_bps_pdf]{read_bps_pdf()}},
+\code{\link[=read_bps_sheets]{read_bps_sheets()}}
 }
+\concept{table imports}

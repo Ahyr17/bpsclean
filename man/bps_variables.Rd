@@ -7,7 +7,8 @@
 bps_variables(domain = "0000", page = 1L, max_pages = 20L)
 }
 \arguments{
-\item{domain}{Four-digit BPS service domain, as text.}
+\item{domain}{Four-digit BPS service domain, as text. Variable IDs are
+specific to a domain. Set BPS_API_KEY before making a request.}
 
 \item{page}{Positive page number, or NULL to fetch all pages.}
 
@@ -24,3 +25,10 @@ Browse the dynamic variable catalog
 \examples{
 \dontrun{bps_variables("0000", page = 1)}
 }
+\seealso{
+Other BPS catalog queries:
+\code{\link[=bps_domains]{bps_domains()}},
+\code{\link[=bps_periods]{bps_periods()}},
+\code{\link[=bps_search]{bps_search()}}
+}
+\concept{BPS catalog queries}

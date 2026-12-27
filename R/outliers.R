@@ -32,6 +32,7 @@ group_index <- function(x, by) {
 #' @examples
 #' d <- data.frame(rate = c(7, 8, 9, 10, 80, NA))
 #' subset(bps_outliers(d, "rate", limits = c(0, 100)), flag)
+#' @family quality checks
 #' @export
 bps_outliers <- function(x, cols, by = character(), method = c("iqr", "mad"),
                          multiplier = NULL, min_n = 4L, limits = NULL) {

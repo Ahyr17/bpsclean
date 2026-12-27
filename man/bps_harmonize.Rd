@@ -54,5 +54,10 @@ d <- data.frame(kode = c("91", "92"), total = c(10, 20))
 bps_harmonize(d, "kode", "total", "current38", "sum")
 }
 \seealso{
-\code{\link{bps_split}}, \code{\link{bps_regions}}
+Other regional references:
+\code{\link[=bps_convert_code]{bps_convert_code()}},
+\code{\link[=bps_match_region]{bps_match_region()}},
+\code{\link[=bps_regions]{bps_regions()}},
+\code{\link[=bps_split]{bps_split()}}
 }
+\concept{regional references}

@@ -1,5 +1,6 @@
 ^bpsclean\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^README\.id\.md$
 ^\.Renviron$
 ^tools$

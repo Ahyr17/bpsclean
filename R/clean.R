@@ -1,5 +1,9 @@
 #' Clean a statistical table conservatively
 #'
+#' Use \code{decimal = ","} when a source uses Indonesian notation.
+#' With automatic detection a value such as \code{"1.234"} can represent
+#' two different numbers. Inspect \code{\link{bps_validate}} and repeat
+#' the conversion on the original table after checking the source.
 #' @param x A data frame, usually returned by read_bps.
 #' @param decimal Decimal separator for text numbers, or auto to flag ambiguity.
 #' @param numeric_cols Names of columns to parse, or NULL to infer. Automatic
@@ -11,6 +15,7 @@
 #' @examples
 #' d <- data.frame(Wilayah = "Kab. Karimun", Nilai = "1.234,50")
 #' bps_clean(d)
+#' @family cleaning helpers
 #' @export
 bps_clean <- function(x, decimal = c("auto", ",", "."), numeric_cols = NULL,
                       region_cols = NULL, markers = symbols_bps) {
@@ -76,11 +81,17 @@ clean_table <- function(x, decimal, numeric_cols, region_cols, markers, key) {
 
 #' Retrieve import metadata and cleaning decisions
 #'
-#' @param x An imported, cleaned or combined table.
-#' @return A list including the original body, notes and changes where
-#'   available. Combined tables store a named list under files.
+#' Inspect the log before sorting or filtering. Row positions refer to the
+#' table at the time of processing. Use \code{saveRDS()} to keep the log
+#' with the data. The original observations may contain sensitive information.
+#' @param x A table returned by a function that records a log.
+#' @return The \code{bps} attribute, or \code{NULL} if absent. Fields depend
+#'   on the operation. Cleaning records \code{original} and \code{changes},
+#'   combined tables record \code{files}, and panels record \code{cells}.
+#'   For API responses use \code{attr(x, "audit")} instead.
 #' @examples
 #' bps_log(bps_clean(data.frame(value = c("1", "-"))))$changes
+#' @family cleaning helpers
 #' @export
 bps_log <- function(x) attr(x, "bps", exact = TRUE)
 
@@ -93,6 +104,7 @@ bps_log <- function(x) attr(x, "bps", exact = TRUE)
 #'   NA row means a column-level issue.
 #' @examples
 #' bps_validate(bps_clean(data.frame(value = c("1.234", "2"))))
+#' @family quality checks
 #' @export
 bps_validate <- function(x, key = NULL) {
   if (!is.data.frame(x) || !all(key %in% names(x))) stop("Check table and key names.")
@@ -140,6 +152,7 @@ bps_validate <- function(x, key = NULL) {
 #'   cause an error to avoid silent schema changes.
 #' @examples
 #' bps_combine(system.file("extdata", package = "bpsclean"))
+#' @family table imports
 #' @export
 bps_combine <- function(path, sheet = 1, decimal = "auto", numeric_cols = NULL,
                         region_cols = NULL, markers = symbols_bps, ...) {

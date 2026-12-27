@@ -27,3 +27,9 @@ x <- data.frame(region = c("Batam", "Bintan"), APS_2024 = c(80, 81),
                 APS_2025 = c(82, NA))
 bps_long(x)
 }
+\seealso{
+Other table transformations:
+\code{\link[=bps_export]{bps_export()}},
+\code{\link[=bps_panel]{bps_panel()}}
+}
+\concept{table transformations}

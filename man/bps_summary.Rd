@@ -7,19 +7,30 @@
 bps_summary(x)
 }
 \arguments{
-\item{x}{The unchanged output of bps_clean or bps_combine.}
+\item{x}{An unchanged result from bps_clean, bps_auto or bps_combine.}
 }
 \value{
-One row per column. Numbers counts logged number actions, including
-  numeric cells in mixed Excel columns. Markers counts symbols replaced
-  with NA. Missing includes pre-existing NA values. Percentages use the
-  row count of each column. Review counts flagged cells in retained columns.
+One row per column. \code{numbers} counts logged conversions,
+  including numeric cells in mixed Excel columns. \code{markers} counts
+  symbols replaced with NA. \code{missing} includes pre-existing NA values.
+  \code{missing_pct} uses all rows as the denominator. \code{review}
+  counts flagged cells in columns retained for inspection.
   Use bps_validate separately to check keys and duplicate rows.
 }
 \description{
-Summarize cleaning decisions by column
+Run this before filtering, sorting or renaming columns. For a raw table,
+first call \code{\link{bps_clean}} to create the cleaning log.
 }
 \examples{
 d <- bps_clean(data.frame(PDRB = c("38767", "62922", "...")))
 bps_summary(d)
 }
+\seealso{
+Other cleaning helpers:
+\code{\link[=bps_clean]{bps_clean()}},
+\code{\link[=bps_log]{bps_log()}},
+\code{\link[=bps_missing]{bps_missing()}},
+\code{\link[=bps_number]{bps_number()}},
+\code{\link[=bps_region]{bps_region()}}
+}
+\concept{cleaning helpers}

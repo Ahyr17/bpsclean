@@ -31,6 +31,7 @@
 #' a <- data.frame(region = "01", year = 2024, value = 81)
 #' b <- data.frame(region = "01", year = 2024, value = 9)
 #' bps_panel(list(APS = a, RLS = b))
+#' @family table transformations
 #' @export
 bps_panel <- function(x, id = "region", year = "year", indicator = "indicator",
                       value = "value", strict = FALSE) {
