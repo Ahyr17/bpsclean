@@ -55,3 +55,10 @@ test_that("invalid paths and tables are rejected", {
   expect_error(bps_export(data.frame(), tempfile(fileext = ".sav")), "nonempty")
   expect_error(bps_export(data.frame(a = 1), file.path(tempfile(), "a.xlsx")), "directory")
 })
+
+test_that("export read-back rejects changed integers and nonfinite results", {
+  expect_false(export_numbers_match(1000000000000001, 1000000000000000))
+  expect_false(export_numbers_match(1.5, Inf))
+  expect_false(export_numbers_match(1, NA_real_))
+  expect_true(export_numbers_match(c(NA, 1.5), c(NA, 1.5 + 1e-14)))
+})

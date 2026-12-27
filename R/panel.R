@@ -3,6 +3,7 @@
 #' @param x A long data frame (for example from bps_long), or a list of
 #'   such frames. An unnamed list stacks periods using the indicator column.
 #'   A fully named list assigns one indicator name to each input table.
+#'   Each named table must also have at most one distinct API var_id if present.
 #' @param id One or more column names identifying a region or other strata.
 #'   All dimensions that distinguish observations must be included.
 #' @param year Name of the four-digit calendar year column.
@@ -71,7 +72,8 @@ bps_panel <- function(x, id = "region", year = "year", indicator = "indicator",
     k[[year]] <- as.integer(k[[year]])
     labels <- if (indicator %in% names(d)) as_key(d[[indicator]]) else NULL
     if (named) {
-      if (length(unique(labels)) > 1L)
+      if (length(unique(labels)) > 1L ||
+          ("var_id" %in% names(d) && length(unique(d[["var_id"]])) > 1L))
         stop("Named table ", i, " contains multiple indicators.")
       labels <- rep(names(x)[i], nrow(d))
     }

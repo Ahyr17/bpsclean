@@ -17,7 +17,9 @@ segment. Supply an ID when required by the selected table.}
 \value{
 A data frame with character cell_code and double value.
   The audit attribute contains cell_code, value_raw (text after JSON
-  decoding) and status: ok, marker, missing, ambiguous or invalid.
+  decoding) and status: ok, marker, missing, ambiguous, invalid or
+  precision_loss. The latter flags finite magnitudes at least 2^53
+  conservatively and nonzero text values that underflow to zero.
   Only ok cells have numeric values. The metadata attribute contains
   the other response fields. Inspect attributes before filtering rows.
 }

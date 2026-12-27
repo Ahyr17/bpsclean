@@ -36,7 +36,8 @@ export_names <- function(nm) {
 #'   trigger warnings. Only data columns are exported, not row names or logs.
 #'   Before copying to the destination the file is read back and checked
 #'   for dimensions, column names, missingness, text and numeric values
-#'   (relative tolerance 1e-12). Existing paths are never overwritten.
+#'   (exact for whole numbers, relative tolerance 1e-12 otherwise).
+#'   Existing paths are never overwritten.
 #' @return Invisibly, a data frame of original and exported names with a
 #'   path attribute. Keep it to interpret renamed variables.
 #' @examples
@@ -107,10 +108,19 @@ bps_export <- function(x, path) {
     a <- data[[i]]
     b <- back[[i]]
     same <- if (text[i]) identical(unname(a), as.character(b)) else
-      identical(is.na(a), is.na(b)) &&
-        all(abs(a - b) <= 1e-12 * pmax(abs(a), abs(b)), na.rm = TRUE)
+      export_numbers_match(a, b)
     if (!same) stop("Read-back mismatch in column ", i, ". No file exported.")
   }
   if (!file.copy(tmp, path, overwrite = FALSE)) stop("Could not create output file.")
   invisible(mapping)
+}
+
+export_numbers_match <- function(a, b) {
+  if (!identical(is.na(a), is.na(b))) return(FALSE)
+  keep <- !is.na(a)
+  if (!any(keep)) return(TRUE)
+  if (!is.numeric(b) || any(!is.finite(b[keep]))) return(FALSE)
+  a <- a[keep]
+  b <- b[keep]
+  all(a == b | (a != trunc(a) & abs(a - b) <= 1e-12 * pmax(abs(a), abs(b))))
 }

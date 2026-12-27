@@ -21,11 +21,13 @@ html_escape <- function(x) {
 #' @param cols Optional numeric column names to check with bps_outliers.
 #' @param by,method Grouping columns and method for bps_outliers.
 #' @param title Report title.
-#' @param max_issues Maximum validation details shown. Counts cover all rows.
+#' @param max_issues Maximum details per section (validation and flagged cells).
+#'   Counts cover all rows.
 #' @return The output path, invisibly. The standalone report contains
 #'   column names, counts and issue locations but no raw observations.
 #'   Missingness counts NA including NaN, not blank text or unparsed markers.
-#'   Outliers are shown separately from validation issues.
+#'   Outliers are shown separately from validation issues. Panel counts are
+#'   omitted if the stored dimensions or missingness no longer match.
 #' @examples
 #' d <- data.frame(region = c("A", "B"), value = c(11, NA))
 #' f <- tempfile(fileext = ".html")
@@ -48,8 +50,17 @@ bps_report <- function(x, path, key = bps_log(x)$key, cols = NULL, by = characte
   missing <- vapply(x, function(z) sum(is.na(z)), numeric(1))
   pct <- 100 * missing / nrow(x)
   flagged <- rep("-", ncol(x))
+  locations <- NULL
   if (!is.null(cols)) {
     flags <- bps_outliers(x, cols, by, method)
+    hits <- utils::head(flags[flags$flag, , drop = FALSE], max_issues)
+    if (any(flags$flag)) locations <- c(
+      paste0("<p>Menampilkan ", nrow(hits), " dari ", sum(flags$flag), " sel yang ditandai.</p>"),
+      if (nrow(hits)) c(
+        "<article><table><thead><tr><th>Baris</th><th>Kolom</th><th>Status</th></tr></thead><tbody>",
+        paste0("<tr><td>", hits$row, "</td><td>", html_escape(hits$column),
+               "</td><td>", html_escape(hits$status), "</td></tr>"),
+        "</tbody></table></article>"))
     flagged[match(cols, names(x))] <- tabulate(match(flags$column[flags$flag], cols),
                                                nbins = length(cols))
   }
@@ -88,7 +99,8 @@ bps_report <- function(x, path, key = bps_log(x)$key, cols = NULL, by = characte
     if (is.null(cols)) "<p>Pencilan belum diperiksa.</p>" else
       paste0("<p>Pemeriksaan ", toupper(method), ". Tanda - berarti kolom tidak dipilih. ",
              "Pencilan dan nilai nonfinit ditandai. Status sel: ", tally(flags$status), "</p>"),
-    if (!is.null(bps_log(x)$cells)) paste0("<p>Panel: ", tally(bps_log(x)$cells$status), "</p>"),
+    locations,
+    if (panel_log_matches(x)) paste0("<p>Panel: ", tally(bps_log(x)$cells$status), "</p>"),
     "<h2>Validasi</h2>",
     if (length(key)) paste0("<p>Kunci: ", paste(html_escape(key), collapse = ", "), "</p>") else
       "<p>Keunikan kunci belum diperiksa.</p>",
@@ -103,4 +115,15 @@ bps_report <- function(x, path, key = bps_log(x)$key, cols = NULL, by = characte
   on.exit(close(con))
   writeLines(doc, con)
   invisible(path)
+}
+
+panel_log_matches <- function(x) {
+  log <- bps_log(x)
+  cells <- log$cells
+  if (is.null(cells)) return(FALSE)
+  measures <- unique(cells$indicator)
+  identical(names(x), c(log$key, measures)) &&
+    nrow(cells) == nrow(x) * length(measures) &&
+    identical(unlist(lapply(x[measures], is.na), use.names = FALSE),
+              cells$status != "observed")
 }

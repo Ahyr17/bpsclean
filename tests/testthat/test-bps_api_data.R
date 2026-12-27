@@ -109,3 +109,16 @@ test_that("locale ambiguity, overflow and missing values have distinct audit sta
   p$datacontent <- list(a = NULL, b = NULL)
   expect_identical(bps_api_cells(p)$value, rep(NA_real_, 2))
 })
+
+test_that("API decoding preserves large integers for review and detects text underflow", {
+  body <- paste0('{"status":"OK","datacontent":{"a":9007199254740993,',
+                 '"b":"-1e-999","c":"0e-999","d":"9007199254740991"}}')
+  payload <- bps_api_request("https://example.invalid/", function(req)
+    httr2::response(headers = list("content-type" = "application/json"),
+                    body = charToRaw(body)))
+  x <- bps_api_cells(payload)
+  audit <- attr(x, "audit")
+  expect_identical(audit$value_raw[1], "9007199254740993")
+  expect_identical(audit$status, c("precision_loss", "precision_loss", "ok", "ok"))
+  expect_identical(x$value, c(NA_real_, NA_real_, 0, 9007199254740991))
+})

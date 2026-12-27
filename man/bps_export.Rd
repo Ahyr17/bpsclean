@@ -28,7 +28,8 @@ Excel requires writexl. SPSS and Stata require haven. Numeric
   trigger warnings. Only data columns are exported, not row names or logs.
   Before copying to the destination the file is read back and checked
   for dimensions, column names, missingness, text and numeric values
-  (relative tolerance 1e-12). Existing paths are never overwritten.
+  (exact for whole numbers, relative tolerance 1e-12 otherwise).
+  Existing paths are never overwritten.
 }
 \examples{
 if (requireNamespace("writexl", quietly = TRUE)) {

@@ -13,7 +13,9 @@
 #'   segment. Supply an ID when required by the selected table.
 #' @return A data frame with character cell_code and double value.
 #'   The audit attribute contains cell_code, value_raw (text after JSON
-#'   decoding) and status: ok, marker, missing, ambiguous or invalid.
+#'   decoding) and status: ok, marker, missing, ambiguous, invalid or
+#'   precision_loss. The latter flags finite magnitudes at least 2^53
+#'   conservatively and nonzero text values that underflow to zero.
 #'   Only ok cells have numeric values. The metadata attribute contains
 #'   the other response fields. Inspect attributes before filtering rows.
 #' @examples
@@ -49,7 +51,7 @@ bps_api_request <- function(path, perform = httr2::req_perform) {
   # Decode text directly: never interpret a response as a file name or URL.
   payload <- tryCatch({
     body <- httr2::resp_body_string(resp, encoding = "UTF-8")
-    jsonlite::parse_json(body, simplifyVector = FALSE)
+    jsonlite::parse_json(body, simplifyVector = FALSE, bigint_as_char = TRUE)
   }, error = function(e) NULL)
   if (!is.list(payload) || is.null(names(payload)) || anyDuplicated(names(payload))) {
     stop("Invalid BPS JSON response.", call. = FALSE)
@@ -90,6 +92,10 @@ bps_api_cells <- function(payload) {
   status[s %in% c("", "...", "-")] <- "marker"
   status[is.na(raw)] <- "missing"
   status[!is.na(value)] <- "ok"
+  underflow <- value == 0 & grepl("[1-9]", sub("[eE].*$", "", s))
+  loss <- which(abs(value) >= 2^53 | underflow)
+  status[loss] <- "precision_loss"
+  value[loss] <- NA_real_
   out <- data.frame(cell_code = codes, value = value, stringsAsFactors = FALSE)
   attr(out, "audit") <- data.frame(cell_code = codes, value_raw = raw,
                                    status = status, stringsAsFactors = FALSE)

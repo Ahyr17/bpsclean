@@ -16,7 +16,8 @@ bps_panel(
 \arguments{
 \item{x}{A long data frame (for example from bps_long), or a list of
 such frames. An unnamed list stacks periods using the indicator column.
-A fully named list assigns one indicator name to each input table.}
+A fully named list assigns one indicator name to each input table.
+Each named table must also have at most one distinct API var_id if present.}
 
 \item{id}{One or more column names identifying a region or other strata.
 All dimensions that distinguish observations must be included.}

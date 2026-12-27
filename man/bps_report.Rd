@@ -28,13 +28,15 @@ bps_report(
 
 \item{title}{Report title.}
 
-\item{max_issues}{Maximum validation details shown. Counts cover all rows.}
+\item{max_issues}{Maximum details per section (validation and flagged cells).
+Counts cover all rows.}
 }
 \value{
 The output path, invisibly. The standalone report contains
   column names, counts and issue locations but no raw observations.
   Missingness counts NA including NaN, not blank text or unparsed markers.
-  Outliers are shown separately from validation issues.
+  Outliers are shown separately from validation issues. Panel counts are
+  omitted if the stored dimensions or missingness no longer match.
 }
 \description{
 Write an offline data quality report in Indonesian

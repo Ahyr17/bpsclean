@@ -76,3 +76,9 @@ test_that("numeric region codes use full decimal notation", {
   expect_identical(p$B, 9)
   expect_error(bps_panel(list(A = transform(a, region = 2^53))), "safe whole")
 })
+
+test_that("named panels cannot hide multiple API variables in disjoint years", {
+  d <- data.frame(region = "21", year = 2022:2023, var_id = c("70", "182"), value = 1:2)
+  expect_error(bps_panel(list(IPM = d)), "multiple indicators")
+  expect_equal(bps_panel(list(IPM = transform(d, var_id = "70")))$IPM, 1:2)
+})
