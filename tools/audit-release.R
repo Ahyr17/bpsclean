@@ -20,6 +20,21 @@ for (x in list(p, h)) {
 stopifnot(nrow(p) == 38L, all(p$type == "province"), nrow(h) == 548L,
           sum(h$type == "province") == 34L,
           sum(h$type != "province" & !h$province %in% c("91", "94")) == 472L)
+# Reconstruct identifiers only, not boundaries. Sources for the four
+# additions are documented in release-audit.md. Join on names, not order.
+old <- h[h$type == "province", c("name", "bps", "kemendagri")]
+added <- data.frame(
+  name = c("PAPUA SELATAN", "PAPUA TENGAH", "PAPUA PEGUNUNGAN", "PAPUA BARAT DAYA"),
+  bps = c("95", "96", "97", "92"),
+  kemendagri = c("93", "94", "95", "96"),
+  stringsAsFactors = FALSE
+)
+expected <- rbind(old, added)
+stopifnot(!anyDuplicated(expected$name), !anyDuplicated(p$name),
+          setequal(expected$name, p$name))
+idx <- match(p$name, expected$name)
+stopifnot(identical(p$bps, expected$bps[idx]),
+          identical(p$kemendagri, expected$kemendagri[idx]))
 ids <- strsplit(s$legacy_bps, " ")
 counts <- c("14/2022" = 4, "15/2022" = 8, "16/2022" = 8, "29/2022" = 6)
 stopifnot(nrow(s) == 4L, setequal(s$law, names(counts)),

@@ -4,7 +4,7 @@ Reviewed 30 December 2026. Starting local revision 8cdd9fe.
 Run `Rscript --vanilla tools/audit-release.R` from the repository root.
 See `inst/COPYRIGHTS` for the sources shipped with the package.
 
-## Historical reference rebuilt independently. Review the separate 38-province sources.
+## Reference data and distribution assessment
 
 The authorship and year in the MIT files agree. The package references
 external R packages by namespace and does not bundle those dependencies.
@@ -13,13 +13,10 @@ CRAN requires clear ownership and the right to distribute in perpetuity.
 See https://cran.r-project.org/web/packages/policies.html and
 https://cran.r-project.org/web/licenses/MIT.
 
-* The 38 BPS codes and names match the province list in SIRUSA variable
-  225782, ignoring case. This checks only the BPS side of the crosswalk.
-* The BPSDM report download failed. An independent cross-check against
-  the Ministry of Trade's https://sisp.kemendag.go.id/home/getDaerah
-  matched all 38 administrative codes by province after expanding DI
-  to Daerah Istimewa for Yogyakarta and ignoring case. This corroborates
-  the mapping but does not establish the original source's reuse terms.
+* The 38 pairs were independently verified on 30 December 2026.
+  The original BPSDM report 297 could not be downloaded again. The
+  reconstruction below does not require the report or permission to
+  reproduce its presentation.
 * SIPEDAS returned HTTP 403. Redistribution of that compilation was
   not verified. It is no longer an input to the release candidate.
   This change does not affect earlier archives or Git history.
@@ -35,6 +32,33 @@ https://cran.r-project.org/web/licenses/MIT.
 * The two bundled example files identify their observations as simulated.
   The vignette constructs its own sample records. API values are retrieved
   at runtime. Check the terms of the Web API for any commercial use.
+
+## Independent check of provinces38.csv
+
+The 38-row table can be reconstructed from the 34 province identifiers
+in the historical regulatory annexes and four additional facts for
+the provinces established in 2022. The historical parent codes are
+retained identifiers, without a claim of unchanged boundaries. The
+four formation laws establish names and membership, not the codes.
+
+* BPS SIRUSA variable 225782 provides the statistical codes.
+  https://sirusa.bps.go.id/metadata/variabel/b3cc6636-8cf9-9c1c-6be4-d37e22fc02f0
+* Ministry of Home Affairs Decision 300.2.2-2430 of 2025, PDF page 6,
+  provides the administrative codes.
+  https://peraturan.bpk.go.id/Download/384720/Kepmendagri%20Nomor%20300.2.2-2430%20Tahun%202025.pdf#page=6
+* The Ministry of Tourism sectoral statistics guide, PDF page 47,
+  corroborates the four new pairs side by side.
+  https://api.kemenpar.go.id/storage/app/uploads/public/69e/9c0/17d/69e9c017d4fb6418943074.pdf#page=47
+
+All 38 statistical and administrative mappings agreed after uppercasing
+and expanding DI Yogyakarta to Daerah Istimewa Yogyakarta. The offline
+audit rebuilds the mapping by name and rejects code or label swaps.
+The distributed fields are factual names, identifiers, a type and
+a parent code. The matching and schema are the package author's own.
+The basis is the distinction between data and protected compilations
+in Articles 41(b) and 40(1)(p) of Law 28/2014. No license to reproduce
+the agency websites, metadata descriptions or report layouts is claimed.
+https://jdih.mahkamahagung.go.id/legal-product/uu-nomor-28-tahun-2014/download/dokumen#page=20
 
 ## Historical reference provenance and reproduction
 
@@ -92,7 +116,7 @@ tests passed 592 expectations without warnings or skips. R CMD build
 rebuilt the vignette. The archive contains the generated table and
 attribution, with no source PDFs, generation tools or SIPEDAS references.
 The prior five passing CI jobs were on d6f1bcc, before this data change.
-Repeat the matrix for this revision before submitting.
+See run 5 below for checks on the reconstructed data.
 
 ## Sources for the legal and statistical review
 
@@ -184,4 +208,37 @@ https://github.com/Ahyr17/bpsclean/actions/runs/52714250360
 The sole NOTE was "New submission". Each log confirms the reference
 audit, examples, testthat, vignette rebuild and indexed PDF manual passed.
 The jobs built their own archives. Check the exact submission archive
-separately. Redistribution rights remain a separate open question.
+separately. The source review above supersedes the run 4 data review.
+
+## Candidate 0.13.0 after the historical data rebuild
+
+Run 5 checks 06d4c3accc5bc396559381961abb099fe5752ecc.
+https://github.com/Ahyr17/bpsclean/actions/runs/52717586104
+
+Windows, Ubuntu and macOS passed R CMD check --as-cran on R 4.6.2.
+Windows and Ubuntu also passed on
+R-devel (r91195 on Windows, r91183 on Ubuntu). Each job reported
+zero errors, zero warnings and one NOTE ("New submission").
+All five jobs passed the examples, tests, vignette rebuild and PDF manual.
+Each runner built its own archive.
+
+Local bpsclean_0.13.0.tar.gz SHA-256
+A01B8BC886A37BA77F1DE8EB1DE8B4F457683C2E486CBBD082A50D7CECFF30E6
+
+All 85 files checked under R, inst, man, tests and vignettes plus
+NAMESPACE, LICENSE, README.md and NEWS.md matched byte for byte (85
+total). All 14 source DESCRIPTION fields agreed after whitespace
+normalization. R 4.5.3 on Windows installed this archive with tests
+into a fresh library. All 592 expectations passed with no skips or
+warnings using testthat::test_package. No BPS key was supplied.
+
+On this Windows sandbox, R could load packages but file.access returned
+-1 on their metadata in the workspace. Copying the library to the
+sandbox temp directory resolved dependency discovery. A partial check
+(--as-cran --no-manual with incoming and clock checks disabled) passed
+examples and tests but reported 1 WARNING (missing qpdf) and 1 ERROR
+(Pandoc could not find templates/default.html). The sandbox also denied
+directory junction creation. A separate render of the archived vignette
+failed at the # in the sandbox temp path. With TMPDIR under the workspace,
+the same Rmd rendered successfully against the installed archive (21,925
+bytes). This standalone render does not constitute a clean local check.
