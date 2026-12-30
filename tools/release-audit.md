@@ -123,3 +123,24 @@ checks makeindex, retains a log excerpt when filtering finds nothing,
 and reruns the indexed manual separately for diagnostics on failure.
 The main check continues to fail on warnings.
 macOS R-release was waiting for a hosted runner at the time of this report. Verify job 163031258633 before counting macOS as tested on c18806c.
+
+## Cross-platform checks completed on 30 December 2026
+
+Run 2 ended with the pending macOS job cancelled. In run 3, Windows
+release and devel and Ubuntu devel passed. Ubuntu release and macOS
+stopped before package testing because makeindex was missing.
+https://github.com/Ahyr17/bpsclean/actions/runs/52689628839
+
+Run 4 tested d6f1bcc3bf215ee4df876e684a21d2cd715c502f after provisioning
+makeindex on all runners. All five jobs passed R CMD check --as-cran.
+https://github.com/Ahyr17/bpsclean/actions/runs/52714250360
+
+| R version | Platforms | Result per job |
+| --- | --- | --- |
+| 4.6.2 | Windows, Ubuntu, macOS | 0 errors, 0 warnings, 1 NOTE |
+| R-devel r91195 | Windows, Ubuntu | 0 errors, 0 warnings, 1 NOTE |
+
+The sole NOTE was "New submission". Each log confirms the reference
+audit, examples, testthat, vignette rebuild and indexed PDF manual passed.
+The jobs built their own archives. Check the exact submission archive
+separately. Redistribution rights remain a separate open question.
