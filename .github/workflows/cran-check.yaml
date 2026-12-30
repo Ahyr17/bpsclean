@@ -50,7 +50,10 @@ jobs:
           echo "$(brew --prefix tidy-html5)/bin" >> "$GITHUB_PATH"
       - name: Install PDF and HTML utilities on Windows
         if: runner.os == 'Windows'
-        run: choco install qpdf html-tidy -y --no-progress
+        run: |
+          choco install qpdf html-tidy -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          tlmgr install helvetic times courier inconsolata rsfs
       - name: Check documentation tools
         shell: Rscript {0}
         run: |
@@ -61,7 +64,20 @@ jobs:
         shell: Rscript {0}
         run: |
           source("tools/audit-release.R", local = TRUE)
-          rcmdcheck::rcmdcheck(
-            path = ".", args = "--as-cran", build_args = character(),
-            error_on = "warning", check_dir = file.path(tempdir(), "check")
-          )
+          check_dir <- file.path(tempdir(), "check")
+          tryCatch({
+            rcmdcheck::rcmdcheck(
+              path = ".", args = "--as-cran", build_args = character(),
+              error_on = "warning", check_dir = check_dir
+            )
+          }, error = function(e) {
+            logs <- list.files(check_dir, "^Rdlatex[.]log$", recursive = TRUE,
+                               full.names = TRUE)
+            for (log in logs) {
+              lines <- readLines(log, warn = FALSE)
+              issues <- grep("^!|not found|not available|^Error|Fatal error|^l[.][0-9]",
+                             lines, value = TRUE, ignore.case = TRUE)
+              message("Rdlatex diagnostics: ", paste(head(issues, 20), collapse = "\n"))
+            }
+            stop(e)
+          })
