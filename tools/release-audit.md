@@ -77,3 +77,23 @@ The audit covers direct declarations and installed package metadata.
 It does not certify transitive dependencies or the distribution rights
 for web assets. pkgdown is a development tool outside the source archive.
 Keep site output local until a separate publication decision.
+
+## Windows check on 30 December 2026
+
+R 4.5.3 on Windows 11 x64. Built from d45ed0f. A second build from
+4eae3cf differed only in the Packaged field. SHA-256 of the tested archive
+is D4E8BCBF63E37B45A769943826F290A8F27DB99C1782EAFFDC0AF596F8C618F1.
+
+* R CMD check --as-cran reported 1 error, 2 warnings and 4 notes.
+  All 584 test expectations passed with no skips. Examples and vignette
+  rebuild passed. Missing pdflatex prevented both PDF manual checks and
+  left a .tex file. The qpdf utility and HTML Tidy were unavailable.
+  The time service and repository URL checks failed to connect. GitHub
+  metadata independently confirmed that the repository is public.
+  Remote package indexes were unreachable. Repeat on a connected host.
+* A second run without the PDF manual, incoming checks and system clock
+  check passed the same tests with one warning for missing qpdf.
+  It does not establish a clean full check.
+* The manual workflow in .github/workflows/cran-check.yaml has only been
+  parsed locally. Run it on the intended revision after authorization.
+  Record the five job outcomes and review all notes before submission.

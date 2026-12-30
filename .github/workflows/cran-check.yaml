@@ -38,6 +38,25 @@ jobs:
         with:
           needs: check
           extra-packages: any::rcmdcheck
+      - name: Install PDF and HTML utilities on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qpdf tidy
+      - name: Install PDF and HTML utilities on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install qpdf tidy-html5
+          echo "$(brew --prefix tidy-html5)/bin" >> "$GITHUB_PATH"
+      - name: Install PDF and HTML utilities on Windows
+        if: runner.os == 'Windows'
+        run: choco install qpdf html-tidy -y --no-progress
+      - name: Check documentation tools
+        shell: Rscript {0}
+        run: |
+          binaries <- c("pdflatex", "qpdf", "tidy", "pandoc")
+          missing <- binaries[!nzchar(Sys.which(binaries))]
+          if (length(missing)) stop("Unavailable tools: ", paste(missing, collapse = ", "))
       - name: Audit references and check source archive
         shell: Rscript {0}
         run: |
