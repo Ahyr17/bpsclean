@@ -109,3 +109,17 @@ one warning and two notes. No exact TeX error was visible in these logs.
 The follow-up workflow installs font packages on the affected jobs
 and reports selected Rdlatex.log diagnostics. Test this hypothesis on
 the new revision before drawing conclusions about the cause.
+
+## GitHub Actions run 2, 30 December 2026
+
+https://github.com/Ahyr17/bpsclean/actions/runs/52679918835
+Revision c18806c. Ubuntu R-release passed with the new submission note.
+Both Windows jobs and Ubuntu R-devel passed tests, vignette rebuilding
+and the PDF build without an index. Each failed the indexed PDF check
+with one warning and two notes overall. The filtered Rdlatex output
+was empty. This narrows the failure to the indexed build, but does
+not prove the indexer was absent. The next revision provisions and
+checks makeindex, retains a log excerpt when filtering finds nothing,
+and reruns the indexed manual separately for diagnostics on failure.
+The main check continues to fail on warnings.
+macOS R-release was waiting for a hosted runner at the time of this report. Verify job 163031258633 before counting macOS as tested on c18806c.
