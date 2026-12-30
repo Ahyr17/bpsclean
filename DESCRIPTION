@@ -26,7 +26,10 @@ Suggests:
     pdftools,
     writexl,
     testthat (>= 3.0.0),
-    withr
+    withr,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2
 URL: https://github.com/Ahyr17/bpsclean

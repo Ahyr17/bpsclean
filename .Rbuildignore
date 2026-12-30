@@ -4,3 +4,6 @@
 ^README\.id\.md$
 ^\.Renviron$
 ^tools$
+^_pkgdown\.yml$
+^docs$
+^bpsclean-preview-

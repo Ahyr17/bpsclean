@@ -1,0 +1,106 @@
+---
+title: "From a published table to a district panel"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From a published table to a district panel}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+A district table lists household counts and mean years of schooling.
+One cell contains three dots. A second year has no schooling column at
+all. Both gaps will appear as `NA`, but they tell different stories.
+The observations are invented. This tutorial runs offline without a key.
+
+## Preserve district codes
+
+Keep codes as text so their leading zeroes survive.
+
+```{r input}
+library(bpsclean)
+raw <- data.frame(
+  code = c("01", "02", "03"),
+  households_2023 = c("1.250", "2.000", "850"),
+  households_2024 = c("1.275", "2.080", "870"),
+  schooling_2023 = c("8,5", "...", "9,1"),
+  stringsAsFactors = FALSE
+)
+raw
+```
+
+## Check the publication legend
+
+The dot in `1.250` is ambiguous without context. In this example it
+separates thousands, a comma marks decimals and three dots indicate an
+unavailable observation. Verify the legend before applying these rules
+to another table.
+
+```{r clean}
+clean <- bps_clean(raw, decimal = ",", numeric_cols = names(raw)[-1],
+                   markers = "...")
+bps_summary(clean)
+issues <- bps_validate(clean, key = "code")
+stopifnot(nrow(issues) == 0L, identical(clean$code, raw$code),
+          clean$households_2023[1] == 1250,
+          clean$schooling_2023[1] == 8.5,
+          is.na(clean$schooling_2023[2]))
+```
+
+Inspect the log before sorting or reshaping. A clean key check alone
+does not guarantee that every indicator was published.
+
+```{r audit}
+changes <- bps_log(clean)$changes
+subset(changes, action == "missing")
+stopifnot(sum(changes$action == "missing") == 1L)
+```
+
+## Align observations by district and year
+
+The nine measurements in the original table produce nine rows in long
+form. The panel has one row for each of six district-year pairs.
+
+```{r panel}
+long <- bps_long(clean)
+panel <- bps_panel(long, id = "code")
+panel
+stopifnot(nrow(long) == 9L, nrow(panel) == 6L,
+          !anyDuplicated(panel[c("code", "year")]))
+```
+
+## Explain the four gaps
+
+```{r gaps}
+cells <- bps_log(panel)$cells
+gaps <- subset(cells, status != "observed")
+data.frame(panel[gaps$panel_row, c("code", "year")],
+           indicator = gaps$indicator, status = gaps$status, row.names = NULL)
+stopifnot(sum(gaps$status == "missing") == 1L,
+          sum(gaps$status == "absent") == 3L,
+          all(gaps$indicator == "schooling"))
+```
+
+District 02 has an explicit missing value in 2023. All three districts
+lack a schooling record for 2024. Use `strict = TRUE` in `bps_panel()`
+when the analysis requires every indicator for each observed key.
+Check expected districts separately because an entirely omitted district
+cannot appear in the panel.
+
+## Compare household counts
+
+Both years cover all districts for this indicator. Match by code even
+when the tables appear to have the same row order.
+
+```{r growth}
+a <- subset(panel, year == 2023)
+b <- subset(panel, year == 2024)
+i <- match(a$code, b$code)
+stopifnot(!anyNA(i), setequal(a$code, raw$code),
+          setequal(b$code, raw$code), all(a$households > 0))
+growth <- 100 * (b$households[i] / a$households - 1)
+data.frame(code = a$code, growth_pct = round(growth, 2))
+stopifnot(isTRUE(all.equal(growth[a$code == "01"], 2)))
+```
+
+District 01 grew from 1,250 to 1,275 households, a 2% increase.
+Comparing schooling across these years would require another source.

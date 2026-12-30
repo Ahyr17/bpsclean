@@ -1,6 +1,6 @@
 # bpsclean
 
-[English](README.md)
+[English](https://github.com/Ahyr17/bpsclean#readme)
 
 Paket R untuk membaca tabel Excel dan PDF statistik Indonesia, memeriksa format angka, dan menelusuri perubahan sampai ke baris sumber. Proyek independen, tanpa afiliasi resmi dengan BPS.
 

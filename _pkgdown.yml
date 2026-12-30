@@ -1,0 +1,29 @@
+news:
+  cran_dates: false
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#075e61"
+    link-color: "#075e61"
+    navbar-bg: "#e5f4f2"
+home:
+  title: Import and check Indonesian statistical tables
+navbar:
+  structure:
+    left: [intro, reference, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/getting-started.html
+reference:
+- title: Read a table
+  contents: [bps_auto, read_bps, read_bps_pdf, read_bps_sheets, bps_pdf_lines, bps_combine, bps_detect, bps_footnote, bps_header]
+- title: Retrieve BPS data
+  contents: [bps_domains, bps_search, bps_variables, bps_periods, bps_api_data, bps_decode, bps_download, bps_download_many]
+- title: Clean and audit cells
+  contents: [bps_clean, bps_number, bps_missing, bps_region, bps_year, bps_log, bps_summary]
+- title: Compare regions and years
+  contents: [bps_regions, bps_convert_code, bps_match_region, bps_split, bps_harmonize, bps_long, bps_panel]
+- title: Validate and export tables
+  contents: [bps_validate, bps_check_units, bps_check_total, bps_outliers, bps_report, bps_export]
