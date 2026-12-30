@@ -15,15 +15,23 @@ https://cran.r-project.org/web/licenses/MIT.
 
 * The 38 BPS codes and names match the province list in SIRUSA variable
   225782, ignoring case. This checks only the BPS side of the crosswalk.
-* The BPSDM report download failed during the review. The Kemendagri
-  column still needs an independent source check and an assessment of
-  reuse terms. The SIPEDAS endpoints returned HTTP 403. No explicit
-  redistribution terms for the historical compilation were verified.
-  Access failure alone does not establish any prohibition.
-* The split IDs refer to the four formation laws. The crosswalk uses
-  historical SIPEDAS identifiers. Counts of 4, 8, 8 and 6 and parent
-  membership were checked locally. A row-level independent comparison of
-  each district against the legal texts remains outstanding.
+* The BPSDM report download failed. An independent cross-check against
+  the Ministry of Trade's https://sisp.kemendag.go.id/home/getDaerah
+  matched all 38 administrative codes by province after expanding DI
+  to Daerah Istimewa for Yogyakarta and ignoring case. This corroborates
+  the mapping but does not establish the original source's reuse terms.
+* SIPEDAS returned HTTP 403. No explicit redistribution terms for the
+  historical compilation were verified. Access failure alone does not
+  establish any prohibition.
+* Checked the 26 district names and types against Article 3(1) in each
+  of Laws 14, 15, 16 and 29 of 2022. The offline audit now checks the
+  district sets by law and destination, including both Sorongs. These
+  laws establish membership, not the historical numerical identifiers.
+  Official copies reviewed on 30 December 2026 include
+  https://jdih.maritim.go.id/cfind/source/files/uu/uu-nomor-14-tahun-2022.pdf
+  https://jdih.kemenkoinfra.go.id/cfind/source/files/uu/uu-nomor-15-tahun-2022.pdf
+  https://jdih.kemenkoinfra.go.id/cfind/source/files/uu/uu-nomor-16-tahun-2022.pdf
+  https://jdih.kemenkoinfra.go.id/dokumen/file/uu/uu-29-2022/uu-nomor-29-tahun-2022.pdf
 * The two bundled example files identify their observations as simulated.
   The vignette constructs its own sample records. API values are retrieved
   at runtime. Check the terms of the Web API for any commercial use.

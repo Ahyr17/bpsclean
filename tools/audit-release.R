@@ -27,6 +27,24 @@ stopifnot(nrow(s) == 4L, setequal(s$law, names(counts)),
           setequal(s$new_province, setdiff(p$bps, h$bps[h$type == "province"])),
           all(unlist(ids) %in% h$bps[h$type != "province"]),
           all(substr(unlist(ids), 1, 2) == rep(s$old_province, lengths(ids))))
+# Article 3(1) of the four formation laws. Names alone conflate the
+# district of Sorong with the city of Sorong.
+districts <- function(...) paste("kabupaten", c(...))
+members <- list(
+  "95" = districts("MERAUKE", "BOVEN DIGOEL", "MAPPI", "ASMAT"),
+  "96" = districts("NABIRE", "PUNCAK JAYA", "PANIAI", "MIMIKA", "PUNCAK",
+                   "DOGIYAI", "INTAN JAYA", "DEIYAI"),
+  "97" = districts("JAYAWIJAYA", "PEGUNUNGAN BINTANG", "YAHUKIMO", "TOLIKARA",
+                   "MAMBERAMO TENGAH", "YALIMO", "LANNY JAYA", "NDUGA"),
+  "92" = c(districts("SORONG", "SORONG SELATAN", "RAJA AMPAT", "TAMBRAUW",
+                     "MAYBRAT"), "kota SORONG")
+)
+stopifnot(identical(s$law[match(names(members), s$new_province)],
+                    c("14/2022", "15/2022", "16/2022", "29/2022")))
+for (dest in names(members)) {
+  rows <- match(ids[[match(dest, s$new_province)]], h$bps)
+  stopifnot(setequal(paste(h$type[rows], h$name[rows]), members[[dest]]))
+}
 decl <- trimws(unlist(strsplit(d[1, c("Imports", "Suggests")], ",")))
 for (entry in decl) {
   name <- sub(" .*", "", entry)
