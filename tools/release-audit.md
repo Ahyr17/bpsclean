@@ -36,6 +36,15 @@ https://cran.r-project.org/web/licenses/MIT.
   The vignette constructs its own sample records. API values are retrieved
   at runtime. Check the terms of the Web API for any commercial use.
 
+Indonesia's Law 28/2014 distinguishes data (Article 41(b)) from
+compilations (Article 40(1)(p)). Article 43(b) addresses government
+material but contains exceptions. Check for a contrary provision or
+notice on the source, in its terms and at distribution. Record the
+publisher, version, exact notice, URL and date for both SIPEDAS tables
+and the administrative code source. The unreachable pages prevent
+this review from establishing that the exception applies.
+https://www.kemhan.go.id/itjen/wp-content/uploads/migrasi/peraturan/NOMOR%2028%20TAHUN%202014.pdf
+
 Before submitting, record a defensible redistribution basis for the
 regional compilations, including any required attribution and conditions.
 If that cannot be established, replace the affected material with a
