@@ -27,12 +27,16 @@ Distance is additionally capped at one edit per four input letters.}
 \item{ref}{Reference returned by bps_regions or an equivalent data frame.}
 }
 \value{
-A data frame. Only exact normalized matches populate the code
+A data frame. Only exact normalized matches or unique aliases populate the code
   fields. Fuzzy suggestions and ties have NA codes. Review candidates
   before using bps_convert_code. Distances use utils::adist.
 }
 \description{
 Suggest matches for Indonesian province and district names
+}
+\details{
+The reference accepts Toba Samosir for Toba (1206) and
+  Mahakam Hulu for Mahakam Ulu (6411) as legacy search labels.
 }
 \examples{
 bps_match_region(c("Kab. Karimun", "Batm", "Tanjungpinang"), province = "21")

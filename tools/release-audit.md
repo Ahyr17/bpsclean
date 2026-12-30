@@ -4,7 +4,7 @@ Reviewed 30 December 2026. Starting local revision 8cdd9fe.
 Run `Rscript --vanilla tools/audit-release.R` from the repository root.
 See `inst/COPYRIGHTS` for the sources shipped with the package.
 
-## Decision pending on redistribution
+## Historical reference rebuilt independently. Review the separate 38-province sources.
 
 The authorship and year in the MIT files agree. The package references
 external R packages by namespace and does not bundle those dependencies.
@@ -20,9 +20,9 @@ https://cran.r-project.org/web/licenses/MIT.
   matched all 38 administrative codes by province after expanding DI
   to Daerah Istimewa for Yogyakarta and ignoring case. This corroborates
   the mapping but does not establish the original source's reuse terms.
-* SIPEDAS returned HTTP 403. No explicit redistribution terms for the
-  historical compilation were verified. Access failure alone does not
-  establish any prohibition.
+* SIPEDAS returned HTTP 403. Redistribution of that compilation was
+  not verified. It is no longer an input to the release candidate.
+  This change does not affect earlier archives or Git history.
 * Checked the 26 district names and types against Article 3(1) in each
   of Laws 14, 15, 16 and 29 of 2022. The offline audit now checks the
   district sets by law and destination, including both Sorongs. These
@@ -36,22 +36,63 @@ https://cran.r-project.org/web/licenses/MIT.
   The vignette constructs its own sample records. API values are retrieved
   at runtime. Check the terms of the Web API for any commercial use.
 
-Indonesia's Law 28/2014 distinguishes data (Article 41(b)) from
-compilations (Article 40(1)(p)). Article 43(b) addresses government
-material but contains exceptions. Check for a contrary provision or
-notice on the source, in its terms and at distribution. Record the
-publisher, version, exact notice, URL and date for both SIPEDAS tables
-and the administrative code source. The unreachable pages prevent
-this review from establishing that the exception applies.
-https://www.kemhan.go.id/itjen/wp-content/uploads/migrasi/peraturan/NOMOR%2028%20TAHUN%202014.pdf
+## Historical reference provenance and reproduction
 
-Before submitting, record a defensible redistribution basis for the
-regional compilations, including any required attribution and conditions.
-If that cannot be established, replace the affected material with a
-documented, independently sourced mapping whose redistribution is allowed.
-Recheck any dependent functions, tests and claims about coverage.
-Do not infer a blanket license from public access, or assume a ban from
-the lack of a visible license.
+The source inputs are the statutory annexes, not a download of the
+SIPEDAS crosswalk. Indonesian Law 28/2014 distinguishes compilations
+(Article 40(1)(p)) from data (41(b)) and excludes legislation (42(b)).
+Each regulation expressly incorporates its annex. We extract identifiers,
+names and types and independently match them. We do not copy the
+presentation of the annexes, distribute the PDFs, or rely on a blanket
+permission to redistribute government web content. This assessment
+covers the historical table and the historical IDs in splits2022.csv.
+It does not determine rights to redistribute other versions or products.
+
+For a developer rebuild, place these original files in a separate
+scratch directory outside the package. The Python script checks SHA-256
+before extraction. Do not change the expected hashes for a replacement
+edition without reviewing its layout and resulting matches.
+
+* bps.pdf, BPS Regulation 5/2021, semester 1, district and province
+  headers and coding instructions. Use headers rather than the summary
+  table, which repeats 61 for Kalimantan Tengah instead of 62.
+  https://ppid.bps.go.id/upload/doc/Peraturan_Badan_Pusat_Statistik_Nomor_5_Tahun_2021_tentang_Kode_dan_Nama_Wilayah_Kerja_Statistik_1658133101.pdf
+* kem.pdf, Home Affairs Regulation 72/2019, annex A and district
+  recapitulations in B.
+  https://balaipemdesdilampung.kemendagri.go.id/assets/files/PERMENDAGRI-NO-72-TAHUN-2019.pdf
+
+With Python 3, Rscript and the R package pdftools available, run from
+the project root in a terminal (substitute the actual input directory).
+
+```
+python tools/build-regions.py PATH_TO_SCRATCH_DIRECTORY
+git diff --no-index --ignore-space-at-eol inst/extdata/regions34.csv PATH_TO_SCRATCH_DIRECTORY/regions34.csv
+Rscript --vanilla tools/audit-release.R
+```
+
+No API key or network access is needed after the two files are available.
+The script writes only to the scratch directory. It never reads the
+packaged table. Province, district type and normalized spelling identify
+509 districts. The five explicit aliases also require evidence of a shared
+subdistrict in both annexes. The two editions do not establish common
+effective dates or identical boundaries.
+
+| BPS | Home Affairs | Name in BPS | Shared subdistrict |
+| --- | --- | --- | --- |
+| 1206 | 12.12 | Toba | Balige |
+| 1277 | 12.77 | Padangsidimpuan | Padangsidimpuan Tenggara |
+| 7108 | 71.09 | Siau Tagulandang Biaro | Siau Barat |
+| 7309 | 73.10 | Pangkajene dan Kepulauan | Liukang Tangaya |
+| 7503 | 75.04 | Pohuwato | Popayato |
+
+Comparison after generation against ed4a10e found no change in 548 code
+pairs, types or parent codes. Five labels changed. The audit reconstructs
+the 26 split IDs by parent, name and type and checks their order. Local
+tests passed 592 expectations without warnings or skips. R CMD build
+rebuilt the vignette. The archive contains the generated table and
+attribution, with no source PDFs, generation tools or SIPEDAS references.
+The prior five passing CI jobs were on d6f1bcc, before this data change.
+Repeat the matrix for this revision before submitting.
 
 ## Sources for the legal and statistical review
 
@@ -122,7 +163,7 @@ not prove the indexer was absent. The next revision provisions and
 checks makeindex, retains a log excerpt when filtering finds nothing,
 and reruns the indexed manual separately for diagnostics on failure.
 The main check continues to fail on warnings.
-macOS R-release was waiting for a hosted runner at the time of this report. Verify job 163031258633 before counting macOS as tested on c18806c.
+The macOS job was cancelled and supplied no test result.
 
 ## Cross-platform checks completed on 30 December 2026
 

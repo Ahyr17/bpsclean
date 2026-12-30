@@ -69,3 +69,25 @@ test_that("qualified district names round-trip in both reference snapshots", {
     expect_identical(z$kemendagri, d$kemendagri)
   }
 })
+
+test_that("the two regulation annexes resolve spelling differences without guessing", {
+  codes <- c("1206", "1277", "7108", "7309", "7503", "6411", "1506", "1507")
+  result <- bps_convert_code(codes, ref = bps_regions(TRUE))
+  expect_equal(result$kemendagri, c("12.12", "12.77", "71.09", "73.10",
+                                    "75.04", "64.11", "15.07", "15.06"))
+  expect_equal(result$name[c(1, 6)], c("TOBA", "MAHAKAM ULU"))
+  expect_equal(result$name[7:8], c("TANJUNG JABUNG TIMUR", "TANJUNG JABUNG BARAT"))
+})
+
+test_that("legacy labels respect type, province and ambiguity", {
+  labels <- c("Toba Samosir", "Mahakam Hulu", "Labuhan Batu Selatan")
+  expect_equal(bps_match_region(labels, max_distance = 0)$bps, c("1206", "6411", "1222"))
+  expect_equal(bps_match_region("Kota Toba Samosir", max_distance = 0)$status, "unmatched")
+  expect_equal(bps_match_region("Toba Samosir", province = "21", max_distance = 0)$status,
+               "unmatched")
+  ref <- subset(bps_regions(), bps == "1206")
+  other <- transform(ref, bps = "1299", name = "TOBA SAMOSIR")
+  hit <- bps_match_region("Toba Samosir", ref = rbind(ref, other))
+  expect_equal(hit$status, "ambiguous")
+  expect_true(is.na(hit$bps))
+})

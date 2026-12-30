@@ -1,12 +1,14 @@
 #' Regional reference for BPS and Kemendagri identifiers
 #'
-#' @param historical Use the separate 34-province historical snapshot.
+#' @param historical Use the 34-province crosswalk between BPS semester 1
+#'   of 2021 and Ministry of Home Affairs codes from 2019.
 #' @return A data frame of character fields bps, kemendagri, name, type
 #'   and province (BPS province code). The default combines 38 verified province pairs
 #'   with 472 legacy district pairs outside Papua. No Papua district codes
 #'   are supplied in the default reference. This is not a live register.
 #' @source BPS SIRUSA variable 225782, Kemendagri BPSDM report 297,
-#'   and Ministry of Agriculture SIPEDAS. See README for coverage and limitations.
+#'   BPS Regulation 5/2021 and Ministry of Home Affairs Regulation 72/2019.
+#'   See the installed COPYRIGHTS file for coverage and sources.
 #' @examples
 #' subset(bps_regions(), province == "21")
 #' @family regional references
@@ -100,7 +102,9 @@ region_key <- function(x) {
 #' @param max_distance Maximum edit distance. Zero disables fuzzy suggestions.
 #'   Distance is additionally capped at one edit per four input letters.
 #' @param ref Reference returned by bps_regions or an equivalent data frame.
-#' @return A data frame. Only exact normalized matches populate the code
+#' @details The reference accepts Toba Samosir for Toba (1206) and
+#'   Mahakam Hulu for Mahakam Ulu (6411) as legacy search labels.
+#' @return A data frame. Only exact normalized matches or unique aliases populate the code
 #'   fields. Fuzzy suggestions and ties have NA codes. Review candidates
 #'   before using bps_convert_code. Distances use utils::adist.
 #' @examples
@@ -130,6 +134,10 @@ bps_match_region <- function(x, province = NULL, level = c("district", "province
   invalid_p <- (named & is.na(p)) | (!is.na(p) & !p %in% ref$province)
   pool <- ref[(ref$type == "province") == (level == "province"), , drop = FALSE]
   keys <- region_key(pool$name)
+  aliases <- rep(NA_character_, nrow(pool))
+  district <- pool$type == "kabupaten"
+  aliases[district & pool$bps == "1206" & keys == "TOBA"] <- "TOBASAMOSIR"
+  aliases[district & pool$bps == "6411" & keys == "MAHAKAMULU"] <- "MAHAKAMHULU"
   blank <- rep(NA_character_, n)
   out <- data.frame(input, bps = blank, kemendagri = blank, candidates = blank,
                     distance = rep(NA_integer_, n), status = rep("unmatched", n),
@@ -155,7 +163,7 @@ bps_match_region <- function(x, province = NULL, level = c("district", "province
     }
     key <- region_key(s)
     if (!nzchar(key) || !any(use)) next
-    hits <- which(use & keys == key)
+    hits <- which(use & (keys == key | aliases == key))
     best <- 0L
     if (!length(hits)) {
       cap <- min(max_distance, nchar(key) %/% 4L)

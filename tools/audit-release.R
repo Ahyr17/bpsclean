@@ -42,8 +42,12 @@ members <- list(
 stopifnot(identical(s$law[match(names(members), s$new_province)],
                     c("14/2022", "15/2022", "16/2022", "29/2022")))
 for (dest in names(members)) {
-  rows <- match(ids[[match(dest, s$new_province)]], h$bps)
-  stopifnot(setequal(paste(h$type[rows], h$name[rows]), members[[dest]]))
+  event <- match(dest, s$new_province)
+  parent <- h[h$province == s$old_province[event], ]
+  labels <- paste(parent$type, parent$name)
+  stopifnot(!anyDuplicated(labels))
+  rebuilt <- parent$bps[match(members[[dest]], labels)]
+  stopifnot(!anyNA(rebuilt), identical(rebuilt, ids[[event]]))
 }
 decl <- trimws(unlist(strsplit(d[1, c("Imports", "Suggests")], ",")))
 for (entry in decl) {

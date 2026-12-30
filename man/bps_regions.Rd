@@ -5,13 +5,15 @@
 \title{Regional reference for BPS and Kemendagri identifiers}
 \source{
 BPS SIRUSA variable 225782, Kemendagri BPSDM report 297,
-  and Ministry of Agriculture SIPEDAS. See README for coverage and limitations.
+  BPS Regulation 5/2021 and Ministry of Home Affairs Regulation 72/2019.
+  See the installed COPYRIGHTS file for coverage and sources.
 }
 \usage{
 bps_regions(historical = FALSE)
 }
 \arguments{
-\item{historical}{Use the separate 34-province historical snapshot.}
+\item{historical}{Use the 34-province crosswalk between BPS semester 1
+of 2021 and Ministry of Home Affairs codes from 2019.}
 }
 \value{
 A data frame of character fields bps, kemendagri, name, type

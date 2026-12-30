@@ -1,5 +1,9 @@
 # bpsclean 0.13.0
 
+* Rebuild the historical crosswalk from the 2021 BPS and 2019 Home Affairs
+  regulations. All 548 code pairs are unchanged. Five names now follow BPS
+  spelling, including Toba and Mahakam Ulu. Older labels still match.
+
 * Export tables to Excel, SPSS and Stata with read-back checks and a
   mapping of original to portable column names. Existing files are protected.
 

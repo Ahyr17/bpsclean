@@ -155,7 +155,10 @@ alone cannot determine the boundary definition.
 
 The province pairs draw on [BPS SIRUSA](https://sirusa.bps.go.id/metadata/variabel/b3cc6636-8cf9-9c1c-6be4-d37e22fc02f0)
 and [Kemendagri report 297, page 53](https://bpsdm.kemendagri.go.id/getdownloadlaporan/297#page=53).
-The historical tables come from the Ministry of Agriculture's SIPEDAS.
+The historical crosswalk matches [BPS Regulation 5/2021](https://ppid.bps.go.id/upload/doc/Peraturan_Badan_Pusat_Statistik_Nomor_5_Tahun_2021_tentang_Kode_dan_Nama_Wilayah_Kerja_Statistik_1658133101.pdf)
+(first semester of 2021) to [Home Affairs Regulation 72/2019](https://balaipemdesdilampung.kemendagri.go.id/assets/files/PERMENDAGRI-NO-72-TAHUN-2019.pdf).
+The names follow BPS. The two sources cover different dates.
+The installed COPYRIGHTS file documents the sources and scope.
 The [Indonesian reference notes](https://github.com/Ahyr17/bpsclean/blob/master/README.id.md)
 include source links, coverage limits and the laws on the 2022 splits.
 
