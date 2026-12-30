@@ -1,0 +1,41 @@
+bpsclean source and data notes
+
+Ahyar Mohnezir Kiat, 2026. The package code is distributed under the MIT
+license. The following sources are credited for the regional facts used
+in the reference tables. No endorsement by the agencies is implied.
+
+extdata/provinces38.csv
+The BPS code and province name follow Statistics Indonesia (BPS), SIRUSA
+variable 225782. The Ministry of Home Affairs codes follow BPSDM report
+297, PDF page 53. The province names use BPS spellings. The two code
+systems differ for Papua. Recorded source access date 26 December 2026.
+https://sirusa.bps.go.id/metadata/variabel/b3cc6636-8cf9-9c1c-6be4-d37e22fc02f0
+https://bpsdm.kemendagri.go.id/getdownloadlaporan/297#page=53
+
+extdata/regions34.csv
+Historical identifiers from the Directorate General of Horticulture,
+Ministry of Agriculture, Indonesia, SIPEDAS bridging tables. Recorded
+source access date 26 December 2026. Names were normalized and types
+separated from district names. Individual validity dates are unknown.
+The default reference reuses 472 historical districts outside Papua.
+https://sipedas.pertanian.go.id/bridgingprovinsi/index
+https://sipedas.pertanian.go.id/bridgingkabupaten/index
+
+extdata/splits2022.csv
+The 2022 laws below identify the districts in each new province.
+Historical identifiers come from regions34.csv via name and type matching.
+The law numbers identify the legal sources, not the numerical BPS codes.
+South Papua, Law 14/2022, https://peraturan.bpk.go.id/Details/217796/uu-no-14-tahun-2022
+Central Papua, Law 15/2022, https://peraturan.bpk.go.id/Details/217798/uu-no-15-tahun-2022
+Highland Papua, Law 16/2022, https://peraturan.bpk.go.id/Details/217799/uu-no-16-tahun-2022
+Southwest Papua, Law 29/2022, https://peraturan.bpk.go.id/Details/232726/uu-no-29-tahun-2022
+
+extdata/example.xlsx and extdata/example.pdf
+Both files contain simulated observations for testing.
+
+BPS Web API
+Users retrieve data with their own credentials. The package license does
+not grant permission to use the service or redistribute its responses.
+Check current BPS terms, including restrictions on commercial API use,
+and preserve the source, definitions, geography, units and period.
+https://webapi.bps.go.id/developer/

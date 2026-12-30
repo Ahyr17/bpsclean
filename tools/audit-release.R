@@ -1,0 +1,42 @@
+# Run from the package root. This verifies local files, not legal permissions.
+d <- read.dcf("DESCRIPTION")
+stopifnot(d[1, "Package"] == "bpsclean", d[1, "License"] == "MIT + file LICENSE",
+          file.exists("inst/COPYRIGHTS"))
+lic <- read.dcf("LICENSE")
+holder <- lic[1, "COPYRIGHT HOLDER"]
+notice <- paste("Copyright (c)", lic[1, "YEAR"], holder)
+stopifnot(notice %in% readLines("LICENSE.md"),
+          all(vapply(strsplit(holder, " ")[[1]], grepl, logical(1),
+                     x = d[1, "Authors@R"], fixed = TRUE)))
+read_ref <- function(f) read.csv(file.path("inst/extdata", f), colClasses = "character")
+p <- read_ref("provinces38.csv")
+h <- read_ref("regions34.csv")
+s <- read_ref("splits2022.csv")
+for (x in list(p, h)) {
+  stopifnot(!anyNA(x), !anyDuplicated(x$bps), !anyDuplicated(x$kemendagri),
+            all(nzchar(x$name)), all(substr(x$bps, 1, 2) == x$province),
+            all(x$province %in% x$bps[x$type == "province"]))
+}
+stopifnot(nrow(p) == 38L, all(p$type == "province"), nrow(h) == 548L,
+          sum(h$type == "province") == 34L,
+          sum(h$type != "province" & !h$province %in% c("91", "94")) == 472L)
+ids <- strsplit(s$legacy_bps, " ")
+counts <- c("14/2022" = 4, "15/2022" = 8, "16/2022" = 8, "29/2022" = 6)
+stopifnot(nrow(s) == 4L, setequal(s$law, names(counts)),
+          all(lengths(ids) == counts[s$law]), !anyDuplicated(unlist(ids)),
+          setequal(s$new_province, setdiff(p$bps, h$bps[h$type == "province"])),
+          all(unlist(ids) %in% h$bps[h$type != "province"]),
+          all(substr(unlist(ids), 1, 2) == rep(s$old_province, lengths(ids))))
+decl <- trimws(unlist(strsplit(d[1, c("Imports", "Suggests")], ",")))
+for (entry in decl) {
+  name <- sub(" .*", "", entry)
+  if (!requireNamespace(name, quietly = TRUE)) stop("Unavailable: ", name)
+  version <- packageVersion(name)
+  if (grepl(">=", entry, fixed = TRUE)) {
+    minimum <- sub(".*>= *([0-9.]+).*", "\\1", entry)
+    stopifnot(version >= package_version(minimum))
+  }
+  cat(name, as.character(version), packageDescription(name, fields = "License"), "\n")
+}
+cat("OK: MIT metadata, 38 provinces, 548 legacy records, 26 moves and",
+    length(decl), "direct dependencies.\n")
