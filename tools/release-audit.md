@@ -97,3 +97,15 @@ is D4E8BCBF63E37B45A769943826F290A8F27DB99C1782EAFFDC0AF596F8C618F1.
 * The manual workflow in .github/workflows/cran-check.yaml has only been
   parsed locally. Run it on the intended revision after authorization.
   Record the five job outcomes and review all notes before submission.
+
+## GitHub Actions run 1, 30 December 2026
+
+https://github.com/Ahyr17/bpsclean/actions/runs/52678189434
+Revision b5067f3. All five jobs passed the testthat step and rebuilt
+the vignette. Ubuntu and macOS R-release passed with the new submission
+note. Windows R-release, Windows R-devel and Ubuntu R-devel failed the
+PDF manual check with and without the index. Each reported one error,
+one warning and two notes. No exact TeX error was visible in these logs.
+The follow-up workflow installs font packages on the affected jobs
+and reports selected Rdlatex.log diagnostics. Test this hypothesis on
+the new revision before drawing conclusions about the cause.
