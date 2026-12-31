@@ -6,8 +6,8 @@ units and totals. Examples and tests run offline without an API key.
 
 ## Check results
 
-R CMD check --as-cran on Windows and Ubuntu (R 4.6.2 and R-devel)
-and macOS (R 4.6.2)
+Before the example PDF color profile was removed, R CMD check --as-cran
+on Windows and Ubuntu (R 4.6.2 and R-devel) and macOS (R 4.6.2)
 reported 0 errors, 0 warnings and 1 NOTE on each platform and R version.
 
 The only NOTE was "New submission".

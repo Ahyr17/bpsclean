@@ -242,3 +242,41 @@ directory junction creation. A separate render of the archived vignette
 failed at the # in the sandbox temp path. With TMPDIR under the workspace,
 the same Rmd rendered successfully against the installed archive (21,925
 bytes). This standalone render does not constitute a clean local check.
+
+## 31 December 2026 | DeviceRGB example and archive checks
+
+Starting local HEAD was 6eb11d4. The public master observed during this
+check was 06d4c3a. The five checks in run 5 predate this PDF change.
+
+The original example contained an HP ICC profile whose redistribution
+terms were not verified. For this fixture only, object 5 was changed
+from an ICCBased color space to DeviceRGB in a temporary copy. Rewriting
+both pages with qpdf::pdf_subset dropped the unused profile. Inspection
+found just two compressed page streams and no ICCBased reference.
+Poppler 26.01.0 produced identical extracted text, word positions and
+150 dpi bitmaps for both pages. It logged missing Symbol and ArialUnicode
+display fonts on this machine. The release audit accepts the reviewed
+fixture and rejected the previous file in a negative control.
+
+Windows 11, R 4.5.3. R CMD build rebuilt the vignette. Compared with
+the preceding local tarball, the same 90 files are present. Only the
+PDF and the Packaged field in DESCRIPTION changed. The new SHA-256 is
+E2616E2D2AEF1F8513D9F5EE37CC0D6561FBD2CD523238FC10A0C5D9A187D73B.
+
+R CMD INSTALL --install-tests into a new library succeeded. The installed
+PDF matched the reviewed copy. testthat::test_package passed 592
+expectations with zero failures, errors, warnings or skips.
+
+R CMD check --as-cran reported 1 ERROR, 2 WARNINGs and 2 NOTEs.
+Examples, all 592 expectations and vignette rebuilding passed with
+TMPDIR under the workspace. The PDF manual checks failed with and
+without the index. Rd2pdf separately confirmed pdflatex was unavailable.
+The qpdf executable was missing (the R package was present). The notes
+were missing HTML Tidy and a leftover manual .tex in the check directory.
+Repository indexes were unreachable, so remote checks are inconclusive.
+A separate --no-manual run with incoming, system clock and dependency
+isolation checks disabled finished with just the qpdf warning.
+
+Before submission, repeat the existing manual workflow on the updated
+revision and replace the preliminary check paragraph in cran-comments.md
+with verified results. Do not use the previous archive.

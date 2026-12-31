@@ -2,6 +2,12 @@
 d <- read.dcf("DESCRIPTION")
 stopifnot(d[1, "Package"] == "bpsclean", d[1, "License"] == "MIT + file LICENSE",
           file.exists("inst/COPYRIGHTS"))
+# Pin the reviewed DeviceRGB fixture. Recheck embedded assets, text and
+# rendering before accepting any replacement (including R-generated PDFs).
+if (!identical(unname(tools::md5sum("inst/extdata/example.pdf")),
+               "8fea9c0b8157d148566c2fe5fcfaddba")) {
+  stop("Review example.pdf for embedded assets before release.")
+}
 lic <- read.dcf("LICENSE")
 holder <- lic[1, "COPYRIGHT HOLDER"]
 notice <- paste("Copyright (c)", lic[1, "YEAR"], holder)
